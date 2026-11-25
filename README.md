@@ -1,88 +1,73 @@
-# Calmwaters Decants
+# Nácar · Demo de tienda para perfumerías
 
-Landing page para **calmwaters_decants**, una tienda de decants de perfumes originales. La experiencia ayuda a descubrir fragancias en formatos pequeños y facilita realizar pedidos por Instagram.
+Sitio de demostración para ofrecer a perfumerías y joyerías: una tienda moderna con
+catálogo, carrito y pedidos por WhatsApp. La marca **Nácar** es ficticia y se cambia
+en minutos para presentarla a cada cliente.
 
-## Sitio en vivo
+> Nació como la landing de *calmwaters_decants* y se rediseñó como plantilla
+> para perfumerías y joyerías.
 
-[Visitar Calmwaters Decants](https://calmwaters-decants.web.app/)
+## Qué incluye
 
-## Capturas
+- **Header fijo** con barra de avisos rotativa, buscador, favoritos y bolsa con contador.
+- **Hero editorial** con collage, sello giratorio y tarjeta del producto estrella.
+- **Cinta de marcas** en movimiento.
+- **Categorías en bento**: perfumes, joyería, relojes, cuidado personal, hogar y regalos.
+- **Carrusel de destacados** y **banner de regalos** en una sección oscura.
+- **Test olfativo "Encuentra tu aroma ideal"**: 3 preguntas y te recomienda perfumes.
+- **Catálogo** con pestañas por categoría, búsqueda por nombre, marca o nota,
+  filtro por género y orden por precio o evaluación.
+- **Vista rápida** con selector de tamaño, talla o largo, cantidad, cuotas,
+  notas olfativas, acordes y detalles de cada joya.
+- **Bolsa de compras** con barra de envío gratis; el pedido se envía por WhatsApp con el detalle.
+- **Favoritos** guardados en el navegador.
+- Beneficios, reseñas, tienda física (dirección y horario), newsletter y footer.
+- Botón flotante de WhatsApp, diseño responsive y respeto por "reducir movimiento".
 
-### Inicio
+## Adaptarlo a otra tienda
 
-![Página de inicio de Calmwaters Decants](docs/screenshots/inicio.png)
+| Qué cambiar | Dónde |
+|---|---|
+| Nombre, rubro, WhatsApp, Instagram, dirección, horario, avisos | `src/data/site.js` |
+| Productos, precios, categorías y marcas | `src/data/productos.js` |
+| Reseñas, beneficios y preguntas del test | `src/data/contenido.js` |
+| Colores y tipografías | `@theme` en `src/index.css` |
+| Favicon | `public/favicon.svg` |
 
-### Catálogo
-
-![Catálogo con filtros y productos](docs/screenshots/catalogo.png)
-
-### Perfumes destacados
-
-![Sección de perfumes destacados](docs/screenshots/favoritos.png)
-
-## Funcionalidades
-
-- Catálogo de perfumes con filtros dinámicos por familia.
-- Fichas de producto con descripción, notas olfativas y acordes visuales.
-- Selección de formato y precio antes de consultar por Instagram.
-- Sección de perfumes destacados.
-- Información sobre los formatos y sus atomizaciones aproximadas.
-- Diseño adaptable a móviles y escritorio.
+Las fotos de joyería, relojes, velas y regalos vienen de [Unsplash](https://unsplash.com/license)
+(uso libre). Para una tienda real, reemplázalas por fotos propias.
 
 ## Tecnologías
 
-- React
-- Vite
-- Tailwind CSS
-- Framer Motion
+React 19 · Vite · Tailwind CSS 4 · Framer Motion
 
 ## Ejecutar en local
-
-Necesitas Node.js y npm instalados.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Vite mostrará la dirección local en la terminal.
-
-## Build de producción
+## Build y despliegue
 
 ```bash
 npm run build
 npm run preview
-```
-
-## Desplegar en Firebase Hosting
-
-El proyecto sirve el build estático de Vite desde `dist/`.
-
-```bash
-npx firebase-tools login
-npm run build
 npx firebase-tools deploy --only hosting
 ```
+
+> `.firebaserc` todavía apunta al proyecto `calmwaters-decants`. Cámbialo si
+> quieres publicar la demo en otro sitio.
 
 ## Estructura
 
 ```text
 src/
-  assets/       Imágenes y recursos visuales
-  components/   Secciones y componentes de la interfaz
-  data/         Productos, formatos y contenido del sitio
-  utils/        Funciones auxiliares
-firebase.json   Configuración de Firebase Hosting
-.firebaserc     Proyecto Firebase predeterminado
-docs/
-  screenshots/  Capturas incluidas en este README
-public/         Recursos estáticos
+  components/   Secciones (Hero, Catalogo, Quiz, Paneles, VistaRapida…)
+  context/      Estado de la tienda: bolsa, favoritos y paneles
+  data/         Configuración, productos y textos
+  utils/        Formato de precios y búsqueda
 ```
-
-## Enlaces
-
-- [Instagram @calmwaters_decants](https://www.instagram.com/calmwaters_decants/)
-- [Repositorio en GitHub](https://github.com/fatekiDev/calmwaters-decants)
 
 ## Autor
 

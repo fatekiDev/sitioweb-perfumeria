@@ -1,46 +1,49 @@
-import { useState } from 'react'
-import { AnimatePresence } from 'framer-motion'
-import Navbar from './components/Navbar'
+import { AnimatePresence, MotionConfig } from 'framer-motion'
+import { TiendaProvider, useTienda } from './context/Tienda'
+import Header from './components/Header'
 import Hero from './components/Hero'
-import QueEsDecant from './components/QueEsDecant'
-import Rendimiento from './components/Rendimiento'
-import ComoPedir from './components/ComoPedir'
-import Catalogo from './components/Catalogo'
+import Marcas from './components/Marcas'
+import Categorias from './components/Categorias'
 import Destacados from './components/Destacados'
-import Resenas from './components/Resenas'
-import CtaFinal from './components/CtaFinal'
-import Footer from './components/Footer'
-import BotonInstagram from './components/BotonInstagram'
-import ProductModal from './components/ProductModal'
+import Quiz from './components/Quiz'
+import Catalogo from './components/Catalogo'
+import { Beneficios, Newsletter, Regalos, Resenas, Tienda } from './components/Secciones'
+import Footer, { BotonWhatsapp } from './components/Footer'
+import VistaRapida from './components/VistaRapida'
+import Paneles from './components/Paneles'
 
-export default function App() {
-  const [seleccionado, setSeleccionado] = useState(null)
-
+function Modales() {
+  const { vistaRapida } = useTienda()
   return (
     <>
-      <Navbar />
-      <main>
-        <Hero />
-        <QueEsDecant />
-        <Rendimiento />
-        <ComoPedir />
-        <Catalogo onSeleccionar={setSeleccionado} />
-        <Destacados onSeleccionar={setSeleccionado} />
-        <Resenas />
-        <CtaFinal />
-      </main>
-      <Footer />
-      <BotonInstagram />
-
-      <AnimatePresence>
-        {seleccionado && (
-          <ProductModal
-            key={seleccionado.id}
-            perfume={seleccionado}
-            onCerrar={() => setSeleccionado(null)}
-          />
-        )}
-      </AnimatePresence>
+      <AnimatePresence>{vistaRapida && <VistaRapida key="vista" producto={vistaRapida} />}</AnimatePresence>
+      <Paneles />
     </>
+  )
+}
+
+export default function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <TiendaProvider>
+        <Header />
+        <main>
+          <Hero />
+          <Marcas />
+          <Categorias />
+          <Destacados />
+          <Regalos />
+          <Quiz />
+          <Catalogo />
+          <Beneficios />
+          <Resenas />
+          <Tienda />
+          <Newsletter />
+        </main>
+        <Footer />
+        <BotonWhatsapp />
+        <Modales />
+      </TiendaProvider>
+    </MotionConfig>
   )
 }

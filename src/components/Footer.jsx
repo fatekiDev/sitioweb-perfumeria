@@ -1,56 +1,121 @@
-import logo from '../assets/logo.png'
-import { SITE } from '../data/site'
+import { motion } from 'framer-motion'
+import { useTienda } from '../context/Tienda'
+import { CATEGORIAS } from '../data/productos'
+import { SITE, whatsappLink } from '../data/site'
+import { Logo } from './Header'
+import { IconoInstagram, IconoWhatsapp } from './Iconos'
+
+const AÑO = new Date().getFullYear()
+
+export function BotonWhatsapp() {
+  return (
+    <motion.a
+      href={whatsappLink(`Hola ${SITE.nombre}! Quisiera asesoría.`)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Escríbenos por WhatsApp"
+      initial={{ scale: 0 }}
+      animate={{ scale: 1 }}
+      transition={{ delay: 1.2, type: 'spring' }}
+      whileHover={{ scale: 1.08 }}
+      className="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_12px_30px_-8px_rgba(37,211,102,0.7)]"
+    >
+      <IconoWhatsapp className="h-7 w-7" />
+    </motion.a>
+  )
+}
 
 export default function Footer() {
+  const { irACategoria } = useTienda()
+
+  const columnas = [
+    {
+      titulo: 'Ayuda',
+      links: ['Envíos y retiros', 'Cambios y devoluciones', 'Medios de pago', 'Preguntas frecuentes'],
+    },
+    {
+      titulo: 'Nosotros',
+      links: ['Nuestra historia', 'Trabaja con nosotros', 'Gift cards', 'Ventas corporativas'],
+    },
+  ]
+
   return (
-    <footer className="border-t border-linea pb-24 pt-12 md:pb-12">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-8 px-5 md:flex-row md:justify-between">
-        <img src={logo} alt={SITE.nombre} className="h-14 w-auto" />
+    <footer className="grano bg-noche text-crema">
+      <div className="mx-auto max-w-7xl px-4 pb-10 pt-16 md:px-8 md:pt-20">
+        <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <Logo claro />
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-crema/60">{SITE.eslogan}</p>
+            <div className="mt-6 flex gap-2">
+              <a
+                href={SITE.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-crema/20 transition-colors hover:bg-crema hover:text-tinta"
+              >
+                <IconoInstagram className="h-4 w-4" />
+              </a>
+              <a
+                href={whatsappLink()}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-crema/20 transition-colors hover:bg-crema hover:text-tinta"
+              >
+                <IconoWhatsapp className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
 
-        <ul className="flex flex-wrap justify-center gap-6 text-sm uppercase tracking-widest text-bruma">
-          <li>
-            <a href="#catalogo" className="transition-colors hover:text-dorado">
-              Catálogo
-            </a>
-          </li>
-          <li>
-            <a href="#resenas" className="transition-colors hover:text-dorado">
-              Reseñas
-            </a>
-          </li>
-          <li>
-            <a
-              href={SITE.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="transition-colors hover:text-dorado"
-            >
-              Instagram
-            </a>
-          </li>
-        </ul>
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-oro-claro">Tienda</p>
+            <ul className="mt-5 space-y-3 text-sm text-crema/70">
+              {CATEGORIAS.map((c) => (
+                <li key={c.id}>
+                  <button type="button" onClick={() => irACategoria(c.id)} className="hover:text-crema">
+                    {c.nombre}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <p className="text-xs text-bruma">
-          © {new Date().getFullYear()} {SITE.nombre}
+          {columnas.map((col) => (
+            <div key={col.titulo}>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-oro-claro">{col.titulo}</p>
+              <ul className="mt-5 space-y-3 text-sm text-crema/70">
+                {col.links.map((l) => (
+                  <li key={l}>
+                    <a href="#tienda" className="hover:text-crema">
+                      {l}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <p
+          aria-hidden="true"
+          className="mt-16 select-none text-center font-display text-[24vw] italic leading-[0.8] text-crema/[0.06] lg:text-[16rem]"
+        >
+          {SITE.nombre}
         </p>
-      </div>
-      <div className="mx-auto mt-10 max-w-6xl border-t border-linea/60 px-5 pt-6 text-center text-xs text-bruma md:text-right">
-        Sitio creado por{' '}
-        <a
-          href={SITE.autor.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-marfil/80 transition-colors hover:text-dorado"
-        >
-          {SITE.autor.nombre}
-        </a>
-        {' · '}
-        <a
-          href={`mailto:${SITE.autor.correo}`}
-          className="transition-colors hover:text-dorado"
-        >
-          Contacto
-        </a>
+
+        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-crema/10 pt-8 text-xs text-crema/50 md:flex-row">
+          <p>
+            © {AÑO} {SITE.nombre} {SITE.rubro} · {SITE.tienda.comuna}
+          </p>
+          <p className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <span>Webpay · Mercado Pago · Transferencia</span>
+            <span>·</span>
+            <a href={SITE.autor.url} target="_blank" rel="noopener noreferrer" className="hover:text-crema">
+              Sitio por {SITE.autor.nombre}
+            </a>
+          </p>
+        </div>
       </div>
     </footer>
   )

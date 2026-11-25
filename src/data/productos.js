@@ -1,0 +1,588 @@
+import scandal from '../assets/perfumes/scandal-pour-homme.webp'
+import stronger from '../assets/perfumes/stronger-with-you.webp'
+import acqua from '../assets/perfumes/acqua-di-gio.webp'
+import liquidBrun from '../assets/perfumes/Liquid-brun.webp'
+import mandarinSky from '../assets/perfumes/ODYSSEY-MANDARIN.webp'
+import { normalizar } from '../utils/formato'
+
+// Fotos libres de Unsplash (https://unsplash.com/license)
+export const foto = (id, w = 900) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`
+
+export const CATEGORIAS = [
+  {
+    id: 'perfumes',
+    nombre: 'Perfumes',
+    bajada: 'Diseñador, nicho y árabes',
+    imagen: foto('1721068642990-09a06f8fe261', 1000),
+  },
+  {
+    id: 'joyeria',
+    nombre: 'Joyería',
+    bajada: 'Oro, plata 925 y perlas',
+    imagen: foto('1585960622850-ed33c41d6418', 1000),
+  },
+  {
+    id: 'relojes',
+    nombre: 'Relojes',
+    bajada: 'Clásicos para todos los días',
+    imagen: foto('1604242692760-2f7b0c26856d', 800),
+  },
+  {
+    id: 'cuidado',
+    nombre: 'Cuidado personal',
+    bajada: 'Rituales de piel y cuerpo',
+    imagen: foto('1601049413574-214d105b26e4', 800),
+  },
+  {
+    id: 'hogar',
+    nombre: 'Hogar & velas',
+    bajada: 'Aromas para tus espacios',
+    imagen: foto('1612293905607-b003de9e54fb', 800),
+  },
+  {
+    id: 'regalos',
+    nombre: 'Sets de regalo',
+    bajada: 'Listos para sorprender',
+    imagen: foto('1674620213535-9b2a2553ef40', 800),
+  },
+]
+
+const TAMANOS_PERFUME = (decant, cincuenta, cien) => [
+  { label: 'Decant 10 ml', precio: decant },
+  { label: '50 ml', precio: cincuenta },
+  { label: '100 ml', precio: cien },
+]
+
+const tallas = (precio) =>
+  ['Talla 10', 'Talla 12', 'Talla 14', 'Talla 16'].map((label) => ({
+    label,
+    precio,
+  }))
+
+export const PRODUCTOS = [
+  /* ───────────── Perfumes ───────────── */
+  {
+    id: 'scandal-pour-homme',
+    categoria: 'perfumes',
+    nombre: 'Scandal Pour Homme',
+    marca: 'Jean Paul Gaultier',
+    tipo: 'Eau de Toilette',
+    genero: 'Hombre',
+    familia: 'Dulce',
+    ocasion: 'Noche',
+    imagen: scandal,
+    recorte: false,
+    variantes: TAMANOS_PERFUME(9990, 69990, 92990),
+    etiqueta: 'Más vendido',
+    rating: 4.9,
+    resenas: 128,
+    descripcion:
+      'Caramelo, esclarea y vetiver. Moderna, seductora y fácil de llevar, tanto de día como en una salida especial.',
+    notas: {
+      salida: ['Mandarina', 'Esclarea'],
+      corazon: ['Caramelo', 'Haba tonka'],
+      fondo: ['Vetiver'],
+    },
+    acordes: [
+      ['Caramelo', 100],
+      ['Aromático', 82],
+      ['Dulce', 76],
+      ['Cítrico', 70],
+      ['Ámbar', 60],
+      ['Amaderado', 48],
+    ],
+    destacado: true,
+  },
+  {
+    id: 'stronger-with-you',
+    categoria: 'perfumes',
+    nombre: 'Stronger With You Intensely',
+    marca: 'Emporio Armani',
+    tipo: 'Eau de Parfum',
+    genero: 'Hombre',
+    familia: 'Dulce',
+    ocasion: 'Noche',
+    imagen: stronger,
+    recorte: false,
+    variantes: TAMANOS_PERFUME(10990, 79990, 104990),
+    rating: 4.8,
+    resenas: 96,
+    descripcion:
+      'Intensa, cálida y envolvente: toffee, canela y vainilla sobre un fondo ambarado. Ideal para los días fríos.',
+    notas: {
+      salida: ['Pimienta rosa', 'Enebro', 'Violeta'],
+      corazon: ['Toffee', 'Canela', 'Lavanda', 'Salvia'],
+      fondo: ['Vainilla', 'Ámbar', 'Haba tonka', 'Gamuza'],
+    },
+    acordes: [
+      ['Avainillado', 100],
+      ['Dulce', 90],
+      ['Ámbar', 75],
+      ['Canela', 70],
+      ['Cálido especiado', 65],
+      ['Atalcado', 58],
+    ],
+    destacado: true,
+  },
+  {
+    id: 'acqua-di-gio-profondo',
+    categoria: 'perfumes',
+    nombre: 'Acqua di Giò Profondo',
+    marca: 'Giorgio Armani',
+    tipo: 'Eau de Parfum',
+    genero: 'Hombre',
+    familia: 'Fresco',
+    ocasion: 'Día',
+    imagen: acqua,
+    recorte: false,
+    variantes: TAMANOS_PERFUME(9990, 74990, 99990),
+    etiqueta: 'Nuevo',
+    rating: 4.7,
+    resenas: 74,
+    descripcion:
+      'Frescura marina intensa y duradera. Perfecta para el trabajo, la universidad y el día a día.',
+    notas: {
+      salida: ['Notas marinas', 'Bergamota', 'Mandarina verde'],
+      corazon: ['Romero', 'Lavanda', 'Ciprés'],
+      fondo: ['Notas minerales', 'Almizcle', 'Pachulí'],
+    },
+    acordes: [
+      ['Marino', 100],
+      ['Aromático', 100],
+      ['Cítrico', 80],
+      ['Fresco especiado', 74],
+      ['Amaderado', 64],
+      ['Mineral', 58],
+    ],
+  },
+  {
+    id: 'liquid-brun',
+    categoria: 'perfumes',
+    nombre: 'Liquid Brun',
+    marca: 'French Avenue',
+    tipo: 'Eau de Parfum',
+    genero: 'Unisex',
+    familia: 'Dulce',
+    ocasion: 'Noche',
+    imagen: liquidBrun,
+    recorte: false,
+    variantes: TAMANOS_PERFUME(5990, 27990, 39990),
+    etiqueta: 'Tendencia',
+    rating: 4.8,
+    resenas: 61,
+    descripcion:
+      'Cardamomo, canela, bourbon y praliné. Especiada, cálida y de gran duración para noches donde quieres dejar huella.',
+    notas: {
+      salida: ['Canela', 'Azahar', 'Cardamomo', 'Bergamota'],
+      corazon: ['Vainilla', 'Bourbon', 'Elemí'],
+      fondo: ['Praliné', 'Ambroxan', 'Gaiac', 'Almizcle'],
+    },
+    acordes: [
+      ['Dulce', 100],
+      ['Cálido especiado', 92],
+      ['Avainillado', 90],
+      ['Canela', 78],
+      ['Floral blanco', 67],
+      ['Ámbar', 47],
+    ],
+    destacado: true,
+  },
+  {
+    id: 'mandarin-sky',
+    categoria: 'perfumes',
+    nombre: 'Mandarin Sky',
+    marca: 'Odyssey',
+    tipo: 'Eau de Parfum',
+    genero: 'Hombre',
+    familia: 'Cítrico',
+    ocasion: 'Día',
+    imagen: mandarinSky,
+    recorte: false,
+    variantes: TAMANOS_PERFUME(4990, 22990, 32990),
+    rating: 4.6,
+    resenas: 52,
+    descripcion:
+      'Mandarina vibrante con matices de caramelo y madera. Refrescante, alegre y muy rendidora.',
+    notas: {
+      salida: ['Mandarina', 'Naranja', 'Azafrán', 'Salvia'],
+      corazon: ['Caramelo', 'Haba tonka'],
+      fondo: ['Ambroxan', 'Cedro', 'Vetiver'],
+    },
+    acordes: [
+      ['Cítrico', 100],
+      ['Caramelo', 88],
+      ['Dulce', 84],
+      ['Ámbar', 76],
+      ['Aromático', 66],
+      ['Amaderado', 55],
+    ],
+  },
+  {
+    id: 'ambre-dore',
+    categoria: 'perfumes',
+    nombre: 'Ambre Doré',
+    marca: 'Nácar Atelier',
+    tipo: 'Extrait de Parfum',
+    genero: 'Unisex',
+    familia: 'Ambarado',
+    ocasion: 'Noche',
+    imagen: foto('1638295916768-459f6cf440bc'),
+    recorte: true,
+    variantes: TAMANOS_PERFUME(8990, 49990, 74990),
+    etiqueta: 'Exclusivo',
+    rating: 5,
+    resenas: 38,
+    descripcion:
+      'Nuestra fragancia de autor. Ámbar, resina de benjuí y un toque de azafrán: cálida, profunda y elegante.',
+    notas: {
+      salida: ['Azafrán', 'Bergamota'],
+      corazon: ['Rosa damascena', 'Labdanum'],
+      fondo: ['Ámbar', 'Benjuí', 'Vainilla'],
+    },
+    acordes: [
+      ['Ámbar', 100],
+      ['Resinoso', 85],
+      ['Avainillado', 72],
+      ['Especiado', 60],
+      ['Floral', 45],
+    ],
+    destacado: true,
+  },
+  {
+    id: 'musc-blanc',
+    categoria: 'perfumes',
+    nombre: 'Musc Blanc',
+    marca: 'Nácar Atelier',
+    tipo: 'Eau de Parfum',
+    genero: 'Mujer',
+    familia: 'Floral',
+    ocasion: 'Día',
+    imagen: foto('1666621630026-862eea07236c'),
+    recorte: true,
+    variantes: TAMANOS_PERFUME(7990, 44990, 64990),
+    rating: 4.9,
+    resenas: 44,
+    descripcion:
+      'Almizcles blancos, peonía y algodón. Limpia, luminosa y suave como piel recién duchada.',
+    notas: {
+      salida: ['Pera', 'Bergamota'],
+      corazon: ['Peonía', 'Flor de algodón'],
+      fondo: ['Almizcle blanco', 'Cedro'],
+    },
+    acordes: [
+      ['Almizclado', 100],
+      ['Floral', 82],
+      ['Atalcado', 70],
+      ['Fresco', 58],
+      ['Afrutado', 40],
+    ],
+  },
+  {
+    id: 'bois-marin',
+    categoria: 'perfumes',
+    nombre: 'Bois Marin',
+    marca: 'Nácar Atelier',
+    tipo: 'Eau de Parfum',
+    genero: 'Unisex',
+    familia: 'Fresco',
+    ocasion: 'Día',
+    imagen: foto('1705899844877-81bb0a0665c1'),
+    recorte: true,
+    variantes: TAMANOS_PERFUME(7990, 44990, 64990),
+    etiqueta: 'Nuevo',
+    rating: 4.7,
+    resenas: 19,
+    descripcion:
+      'Sal marina, ciprés y madera flotante. Un paseo por la costa en invierno.',
+    notas: {
+      salida: ['Sal marina', 'Limón'],
+      corazon: ['Ciprés', 'Romero'],
+      fondo: ['Madera flotante', 'Ambroxan'],
+    },
+    acordes: [
+      ['Marino', 100],
+      ['Amaderado', 80],
+      ['Aromático', 66],
+      ['Cítrico', 54],
+      ['Mineral', 42],
+    ],
+  },
+
+  /* ───────────── Joyería ───────────── */
+  {
+    id: 'argollas-torsade',
+    categoria: 'joyeria',
+    nombre: 'Argollas Torsade',
+    marca: 'Nácar Joyas',
+    tipo: 'Plata 925 con baño de oro 18k',
+    imagen: foto('1617038220319-276d3cfab638'),
+    recorte: true,
+    variantes: [{ label: 'Única', precio: 24990 }],
+    etiqueta: 'Más vendido',
+    rating: 4.9,
+    resenas: 87,
+    descripcion:
+      'Argollas trenzadas de diámetro mediano. Livianas, hipoalergénicas y perfectas para el uso diario.',
+    detalles: ['Plata 925 con baño de oro 18k', 'Diámetro 2,5 cm', 'Cierre de presión', 'Incluye estuche'],
+    destacado: true,
+  },
+  {
+    id: 'pulsera-charms',
+    categoria: 'joyeria',
+    nombre: 'Pulsera Riviera Charms',
+    marca: 'Nácar Joyas',
+    tipo: 'Baño de oro 18k',
+    imagen: foto('1778000000743-87e855360c51'),
+    recorte: true,
+    variantes: [{ label: 'Única', precio: 32990 }],
+    etiqueta: 'Nuevo',
+    rating: 4.8,
+    resenas: 23,
+    descripcion:
+      'Cadena fina con dijes intercambiables. Personalízala con las iniciales o símbolos que quieras.',
+    detalles: ['Baño de oro 18k', 'Largo ajustable 16–19 cm', 'Dijes intercambiables', 'Incluye estuche'],
+  },
+  {
+    id: 'pulsera-gourmet',
+    categoria: 'joyeria',
+    nombre: 'Pulsera Cadena Gourmet',
+    marca: 'Nácar Joyas',
+    tipo: 'Acero quirúrgico dorado',
+    imagen: foto('1602173574767-37ac01994b2a'),
+    recorte: true,
+    variantes: [{ label: 'Única', precio: 39990 }],
+    rating: 4.7,
+    resenas: 31,
+    descripcion:
+      'Eslabones gruesos con brillo espejo. Una pieza statement que no se oscurece con el uso.',
+    detalles: ['Acero quirúrgico 316L', 'Baño PVD dorado', 'Largo 19 cm', 'Resistente al agua'],
+  },
+  {
+    id: 'collar-medalla',
+    categoria: 'joyeria',
+    nombre: 'Collar Medalla Ovalada',
+    marca: 'Nácar Joyas',
+    tipo: 'Plata 925 con baño de oro 18k',
+    imagen: foto('1783541507490-edb026e2a961'),
+    recorte: true,
+    variantes: [
+      { label: '40 cm', precio: 36990 },
+      { label: '45 cm', precio: 38990 },
+    ],
+    rating: 4.9,
+    resenas: 42,
+    descripcion:
+      'Medalla ovalada lisa, lista para grabar. Un regalo con significado que se usa todos los días.',
+    detalles: ['Plata 925 con baño de oro 18k', 'Grabado gratis', 'Cadena forzada', 'Incluye estuche'],
+    destacado: true,
+  },
+  {
+    id: 'trio-anillos',
+    categoria: 'joyeria',
+    nombre: 'Trío de Anillos Stack',
+    marca: 'Nácar Joyas',
+    tipo: 'Baño de oro 18k',
+    imagen: foto('1631982690223-8aa4be0a2497'),
+    recorte: true,
+    variantes: tallas(44990),
+    precioAntes: 52990,
+    rating: 4.8,
+    resenas: 29,
+    descripcion:
+      'Tres anillos finos para combinar entre sí o usar por separado. Liso, martillado y con circonia.',
+    detalles: ['Plata 925 con baño de oro 18k', 'Set de 3 anillos', 'Circonia cúbica', 'Incluye estuche'],
+  },
+  {
+    id: 'aros-perla',
+    categoria: 'joyeria',
+    nombre: 'Aros Perla Barroca',
+    marca: 'Nácar Joyas',
+    tipo: 'Perla de agua dulce',
+    imagen: foto('1682822749969-61a63203c501'),
+    recorte: true,
+    variantes: [{ label: 'Única', precio: 29990 }],
+    rating: 5,
+    resenas: 35,
+    descripcion:
+      'Perlas de agua dulce de forma irregular: cada par es único. Clásicos con un giro moderno.',
+    detalles: ['Perla natural de agua dulce', 'Base de plata 925', 'Largo 2 cm', 'Incluye estuche'],
+  },
+  {
+    id: 'solitario-plata',
+    categoria: 'joyeria',
+    nombre: 'Anillo Solitario Luz',
+    marca: 'Nácar Joyas',
+    tipo: 'Plata 925',
+    imagen: foto('1589674781759-c21c37956a44'),
+    recorte: true,
+    variantes: tallas(54990),
+    etiqueta: 'Exclusivo',
+    rating: 4.9,
+    resenas: 18,
+    descripcion:
+      'Solitario de seis garras con circonia talla brillante. Para un sí inolvidable o un capricho propio.',
+    detalles: ['Plata 925 rodinada', 'Circonia 6 mm', 'Certificado de autenticidad', 'Estuche premium'],
+  },
+
+  /* ───────────── Relojes ───────────── */
+  {
+    id: 'reloj-lumiere',
+    categoria: 'relojes',
+    nombre: 'Reloj Lumière',
+    marca: 'Nácar Time',
+    tipo: 'Acero dorado · 36 mm',
+    imagen: foto('1604242692760-2f7b0c26856d'),
+    recorte: true,
+    variantes: [{ label: 'Única', precio: 129990 }],
+    rating: 4.8,
+    resenas: 14,
+    descripcion:
+      'Esfera blanca minimalista y caja dorada. Un clásico que combina con todo, de la oficina a la noche.',
+    detalles: ['Máquina de cuarzo japonesa', 'Caja de 36 mm', 'Resistente al agua 3 ATM', '2 años de garantía'],
+  },
+  {
+    id: 'cronografo-acero',
+    categoria: 'relojes',
+    nombre: 'Cronógrafo Meridian',
+    marca: 'Nácar Time',
+    tipo: 'Acero inoxidable · 42 mm',
+    imagen: foto('1548171838-1fd4cb4ab854'),
+    recorte: true,
+    variantes: [{ label: 'Única', precio: 149990 }],
+    etiqueta: 'Nuevo',
+    rating: 4.7,
+    resenas: 9,
+    descripcion:
+      'Cronógrafo de acero con taquímetro y cristal de zafiro. Deportivo, preciso y elegante.',
+    detalles: ['Cristal de zafiro', 'Caja de 42 mm', 'Resistente al agua 10 ATM', '2 años de garantía'],
+  },
+
+  /* ───────────── Cuidado personal ───────────── */
+  {
+    id: 'ritual-ambar',
+    categoria: 'cuidado',
+    nombre: 'Ritual Corporal Ámbar',
+    marca: 'Nácar Atelier',
+    tipo: 'Crema + aceite seco',
+    imagen: foto('1601049413574-214d105b26e4'),
+    recorte: true,
+    variantes: [{ label: 'Set 2 productos', precio: 27990 }],
+    rating: 4.8,
+    resenas: 40,
+    descripcion:
+      'Crema hidratante y aceite seco con el aroma de Ambre Doré. Prolonga tu fragancia por horas.',
+    detalles: ['Crema corporal 200 ml', 'Aceite seco 100 ml', 'Vegano y cruelty free'],
+  },
+  {
+    id: 'kit-noir',
+    categoria: 'cuidado',
+    nombre: 'Kit Facial Noir',
+    marca: 'Nácar Atelier',
+    tipo: 'Rutina de 3 pasos',
+    imagen: foto('1633793566189-8e9fe6f817fc'),
+    recorte: true,
+    variantes: [{ label: 'Kit completo', precio: 45990 }],
+    rating: 4.6,
+    resenas: 21,
+    descripcion:
+      'Limpiador, sérum y crema con niacinamida y ácido hialurónico. Piel luminosa en dos semanas.',
+    detalles: ['Limpiador 150 ml', 'Sérum 30 ml', 'Crema 50 ml', 'Apto para todo tipo de piel'],
+  },
+
+  /* ───────────── Hogar ───────────── */
+  {
+    id: 'vela-tabaco',
+    categoria: 'hogar',
+    nombre: 'Vela Tabaco & Vainilla',
+    marca: 'Nácar Maison',
+    tipo: 'Cera de soya · 220 g',
+    imagen: foto('1612293905607-b003de9e54fb'),
+    recorte: true,
+    variantes: [{ label: '220 g', precio: 19990 }],
+    etiqueta: 'Más vendido',
+    rating: 4.9,
+    resenas: 66,
+    descripcion:
+      'Hoja de tabaco, vainilla bourbon y cuero suave. Calidez de biblioteca antigua en tu living.',
+    detalles: ['Cera de soya natural', 'Mecha de algodón', '45 horas de duración', 'Vaso reutilizable'],
+    destacado: true,
+  },
+  {
+    id: 'vela-higo',
+    categoria: 'hogar',
+    nombre: 'Vela Higo Negro',
+    marca: 'Nácar Maison',
+    tipo: 'Cera de soya · 220 g',
+    imagen: foto('1759262151253-375c311347c7'),
+    recorte: true,
+    variantes: [{ label: '220 g', precio: 19990 }],
+    rating: 4.7,
+    resenas: 27,
+    descripcion:
+      'Higo maduro, hojas verdes y madera de cedro. Fresca y frutal, ideal para dormitorio.',
+    detalles: ['Cera de soya natural', 'Mecha de algodón', '45 horas de duración', 'Vaso reutilizable'],
+  },
+
+  /* ───────────── Regalos ───────────── */
+  {
+    id: 'set-el-ella',
+    categoria: 'regalos',
+    nombre: 'Set Él & Ella',
+    marca: 'Nácar',
+    tipo: '2 decants + 2 joyas',
+    imagen: foto('1674620213535-9b2a2553ef40'),
+    recorte: true,
+    variantes: [{ label: 'Set completo', precio: 89990 }],
+    precioAntes: 109990,
+    etiqueta: '-18%',
+    rating: 5,
+    resenas: 33,
+    descripcion:
+      'Dos decants de 10 ml a elección, argollas Torsade y pulsera Gourmet, en caja de regalo con tarjeta escrita a mano.',
+    detalles: ['2 decants de 10 ml a elección', 'Argollas Torsade', 'Pulsera Cadena Gourmet', 'Caja y tarjeta'],
+    destacado: true,
+  },
+  {
+    id: 'caja-sorpresa',
+    categoria: 'regalos',
+    nombre: 'Caja Descubrimiento',
+    marca: 'Nácar',
+    tipo: '5 decants de 5 ml',
+    imagen: foto('1759563871375-d5b140f6646e'),
+    recorte: true,
+    variantes: [
+      { label: 'Selección Hombre', precio: 34990 },
+      { label: 'Selección Mujer', precio: 34990 },
+      { label: 'Selección Nicho', precio: 44990 },
+    ],
+    rating: 4.9,
+    resenas: 58,
+    descripcion:
+      'Cinco fragancias para probar antes de elegir tu frasco. Al comprar el frasco, te descontamos el valor de la caja.',
+    detalles: ['5 decants de 5 ml', 'Fichas olfativas', 'Descuento en tu próximo frasco'],
+  },
+]
+
+// Texto en el que se busca: nombre, marca, tipo, categoría y notas
+export const textoBuscable = (p) =>
+  normalizar(
+    [p.nombre, p.marca, p.tipo, p.categoria, p.familia, p.genero, ...(p.notas ? Object.values(p.notas).flat() : [])]
+      .filter(Boolean)
+      .join(' '),
+  )
+
+export const precioDesde = (p) => Math.min(...p.variantes.map((v) => v.precio))
+
+export const MARCAS = [
+  'Jean Paul Gaultier',
+  'Giorgio Armani',
+  'Carolina Herrera',
+  'Yves Saint Laurent',
+  'Lattafa',
+  'Paco Rabanne',
+  'Dior',
+  'Lancôme',
+  'Versace',
+  'French Avenue',
+]
