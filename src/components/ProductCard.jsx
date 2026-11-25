@@ -19,7 +19,7 @@ export default function ProductCard({ producto }) {
 
   return (
     <article className="group relative flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-arena">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_40%,#2a1a24,#141012_70%)] ring-1 ring-linea transition-shadow duration-500 group-hover:ring-oro/40">
         <button
           type="button"
           onClick={() => setVistaRapida(producto)}
@@ -32,7 +32,7 @@ export default function ProductCard({ producto }) {
         {producto.etiqueta && (
           <span
             className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
-              producto.etiqueta.startsWith('-') ? 'bg-oro text-white' : 'bg-white/90 text-tinta backdrop-blur'
+              producto.etiqueta.startsWith('-') ? 'bg-fucsia text-tinta' : 'bg-crema/80 text-tinta backdrop-blur'
             }`}
           >
             {producto.etiqueta}
@@ -44,7 +44,7 @@ export default function ProductCard({ producto }) {
           onClick={() => alternarFavorito(producto.id)}
           aria-label={esFavorito ? 'Quitar de favoritos' : 'Agregar a favoritos'}
           aria-pressed={esFavorito}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/85 backdrop-blur transition-transform hover:scale-110"
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-crema/70 backdrop-blur transition-transform hover:scale-110"
         >
           <IconoCorazon
             className={`h-4 w-4 transition-colors ${esFavorito ? 'fill-oro text-oro' : 'text-tinta'}`}
@@ -56,14 +56,14 @@ export default function ProductCard({ producto }) {
           type="button"
           onClick={agregarRapido}
           aria-label={`Agregar ${producto.nombre} a la bolsa`}
-          className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-tinta text-crema shadow-lg md:hidden"
+          className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-oro text-crema shadow-lg md:hidden"
         >
           <IconoMas className="h-4 w-4" />
         </button>
         <button
           type="button"
           onClick={agregarRapido}
-          className="absolute inset-x-3 bottom-3 hidden translate-y-[130%] rounded-full bg-tinta py-3 text-xs font-semibold uppercase tracking-widest text-crema transition-all duration-500 ease-out hover:bg-oro group-hover:translate-y-0 md:block"
+          className="absolute inset-x-3 bottom-3 hidden translate-y-[130%] rounded-full bg-oro py-3 text-xs font-semibold uppercase tracking-widest text-crema transition-all duration-500 ease-out hover:bg-oro-claro group-hover:translate-y-0 md:block"
         >
           {variasOpciones ? 'Elegir opción' : 'Agregar a la bolsa'}
         </button>

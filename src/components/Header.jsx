@@ -13,7 +13,7 @@ function BarraAvisos() {
   }, [])
 
   return (
-    <div className="relative h-9 overflow-hidden bg-tinta text-[11px] font-medium uppercase tracking-[0.2em] text-crema/90">
+    <div className="relative h-9 overflow-hidden bg-gradient-to-r from-noche via-fucsia/40 to-noche text-[10px] font-medium uppercase tracking-[0.12em] text-oro-claro sm:text-[11px] sm:tracking-[0.2em]">
       <AnimatePresence mode="wait">
         <motion.p
           key={indice}
@@ -21,7 +21,7 @@ function BarraAvisos() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -14, opacity: 0 }}
           transition={{ duration: 0.35 }}
-          className="absolute inset-0 flex items-center justify-center px-4 text-center"
+          className="absolute inset-0 flex items-center justify-center truncate whitespace-nowrap px-4 text-center"
         >
           {SITE.avisos[indice]}
         </motion.p>
@@ -30,14 +30,23 @@ function BarraAvisos() {
   )
 }
 
-export function Logo({ claro = false }) {
+// Recreación del logo: monograma "AL" dorado en cursiva + "AURA LUX" en serif malva
+export function Logo({ grande = false }) {
   return (
-    <span className={`flex flex-col leading-none ${claro ? 'text-crema' : 'text-tinta'}`}>
-      <span className="font-display text-[1.9rem] italic tracking-tight md:text-[2.1rem]">
-        {SITE.nombre}
+    <span className="flex items-center gap-2.5 leading-none">
+      <span
+        className={`texto-oro font-script ${grande ? 'text-6xl' : 'text-4xl md:text-5xl'} -mt-1 pr-1`}
+        aria-hidden="true"
+      >
+        {SITE.monograma}
       </span>
-      <span className="mt-0.5 text-[8.5px] font-semibold uppercase tracking-[0.38em] text-oro">
-        {SITE.rubro}
+      <span className="flex flex-col whitespace-nowrap">
+        <span className={`font-logo ${grande ? 'text-3xl' : 'text-base md:text-xl'} font-semibold tracking-[0.14em] text-rosa`}>
+          {SITE.nombre.toUpperCase()}
+        </span>
+        <span className="mt-1 text-[7px] font-semibold uppercase tracking-[0.28em] text-piedra md:text-[8px] md:tracking-[0.32em]">
+          {SITE.rubro}
+        </span>
       </span>
     </span>
   )
@@ -57,7 +66,7 @@ function BotonIcono({ etiqueta, contador, onClick, children, className = '' }) {
           key={contador}
           initial={{ scale: 0.4 }}
           animate={{ scale: 1 }}
-          className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-oro px-1 text-[10px] font-bold text-white"
+          className="absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-oro px-1 text-[10px] font-bold text-crema"
         >
           {contador}
         </motion.span>
@@ -83,7 +92,7 @@ export default function Header() {
       <div
         className={`border-b transition-all duration-300 ${
           conScroll
-            ? 'border-linea bg-crema/85 shadow-[0_8px_30px_-12px_rgba(28,25,23,0.15)] backdrop-blur-xl'
+            ? 'border-linea bg-crema/85 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl'
             : 'border-transparent bg-crema'
         }`}
       >
@@ -108,12 +117,12 @@ export default function Header() {
                     className="group relative py-2"
                   >
                     {link.label}
-                    <span className="absolute inset-x-0 bottom-0.5 h-px origin-left scale-x-0 bg-tinta transition-transform duration-300 group-hover:scale-x-100" />
+                    <span className="absolute inset-x-0 bottom-0.5 h-px origin-left scale-x-0 bg-oro transition-transform duration-300 group-hover:scale-x-100" />
                   </button>
                 ) : (
                   <a href={link.href} className="group relative py-2">
                     {link.label}
-                    <span className="absolute inset-x-0 bottom-0.5 h-px origin-left scale-x-0 bg-tinta transition-transform duration-300 group-hover:scale-x-100" />
+                    <span className="absolute inset-x-0 bottom-0.5 h-px origin-left scale-x-0 bg-oro transition-transform duration-300 group-hover:scale-x-100" />
                   </a>
                 )}
               </li>
@@ -124,10 +133,10 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setPanel('busqueda')}
-              className="mr-2 hidden items-center gap-3 rounded-full border border-linea bg-white/60 py-2 pl-4 pr-5 text-sm text-piedra transition-colors hover:border-tinta/30 xl:flex"
+              className="mr-2 hidden items-center gap-3 rounded-full border border-linea bg-arena/60 py-2 pl-4 pr-5 text-sm text-piedra transition-colors hover:border-tinta/30 xl:flex"
             >
               <IconoBuscar className="h-4 w-4" />
-              Buscar perfumes, joyas…
+              Buscar perfumes, accesorios…
             </button>
             <BotonIcono
               etiqueta="Buscar"

@@ -1,40 +1,40 @@
-// Textos de demostración. Reemplázalos por reseñas reales de la tienda.
+// Reseñas de ejemplo para la demo. Reemplázalas por reseñas reales de clientes.
 export const RESENAS = [
   {
-    autor: 'Camila R.',
-    ciudad: 'Santiago',
+    autor: 'Cliente de ejemplo',
+    ciudad: 'Reseña de muestra',
     texto:
-      'Compré un perfume y unas argollas para regalo. Llegó todo envuelto precioso y con una tarjeta escrita a mano. Volveré seguro.',
-    producto: 'Argollas Torsade',
+      'Me asesoraron súper bien para elegir mi primer perfume árabe. Huele increíble, dura todo el día y el precio fue mejor que en otras tiendas.',
+    producto: 'Liquid Brun',
   },
   {
-    autor: 'Matías F.',
-    ciudad: 'Viña del Mar',
+    autor: 'Cliente de ejemplo',
+    ciudad: 'Reseña de muestra',
     texto:
-      'Me asesoraron por WhatsApp para elegir mi primer perfume de nicho. Probé con la caja de decants y después compré el frasco.',
-    producto: 'Caja Descubrimiento',
+      'Pedí por WhatsApp y el envío llegó rápido y bien embalado. Ya estoy mirando el próximo.',
+    producto: 'Mandarin Sky',
   },
   {
-    autor: 'Fernanda L.',
-    ciudad: 'Concepción',
+    autor: 'Cliente de ejemplo',
+    ciudad: 'Reseña de muestra',
     texto:
-      'El despacho fue rapidísimo y el collar es todavía más lindo en persona. Lo uso todos los días y no se ha oscurecido.',
-    producto: 'Collar Medalla Ovalada',
+      'Fui a la tienda y me dejaron probar varios con calma. Terminé llevándome un perfume y unas argollas para regalo.',
+    producto: 'Set Perfume + Accesorio',
   },
   {
-    autor: 'Diego A.',
-    ciudad: 'Providencia',
+    autor: 'Cliente de ejemplo',
+    ciudad: 'Reseña de muestra',
     texto:
-      'La tienda física es preciosa y la atención es de otro nivel. Te dejan probar todo con calma.',
-    producto: 'Ambre Doré',
+      'Gané uno de los sorteos de Instagram y quedé fan. Excelente atención y mucha variedad.',
+    producto: 'Obsidian Elixir',
   },
 ]
 
 export const BENEFICIOS = [
-  { icono: 'camion', titulo: 'Envío a todo Chile', texto: 'Gratis sobre $50.000' },
-  { icono: 'sello', titulo: '100% originales', texto: 'Productos con garantía' },
-  { icono: 'tarjeta', titulo: 'Hasta 6 cuotas', texto: 'Sin interés con tarjetas' },
-  { icono: 'regalo', titulo: 'Envoltorio de regalo', texto: 'Sin costo adicional' },
+  { icono: 'camion', titulo: 'Envíos a todo Chile', texto: 'Rápidos y bien embalados' },
+  { icono: 'sello', titulo: '+150 fragancias', texto: 'Árabes, diseñador y nicho' },
+  { icono: 'tarjeta', titulo: 'Los mejores precios', texto: 'Variedad para cada estilo' },
+  { icono: 'regalo', titulo: 'Sorteos mensuales', texto: 'Síguenos en Instagram' },
 ]
 
 // Preguntas del test "Encuentra tu fragancia"
@@ -47,7 +47,7 @@ export const QUIZ = [
   {
     id: 'familia',
     pregunta: '¿Qué tipo de aroma te atrae más?',
-    opciones: ['Dulce y cálido', 'Fresco y limpio', 'Floral y suave', 'Intenso y ambarado'],
+    opciones: ['Dulce y cálido', 'Fresco y limpio', 'Floral y suave', 'Oud e intenso'],
   },
   {
     id: 'ocasion',

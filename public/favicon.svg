@@ -1,4 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#1c1917"/>
-  <text x="32" y="45" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-style="italic" fill="#d6b98a">N</text>
+  <defs>
+    <linearGradient id="oro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3dea6"/>
+      <stop offset=".5" stop-color="#d2ab5c"/>
+      <stop offset="1" stop-color="#9c7433"/>
+    </linearGradient>
+  </defs>
+  <circle cx="32" cy="32" r="32" fill="#0c0a0b"/>
+  <text x="32" y="42" text-anchor="middle" font-family="'Brush Script MT', 'Segoe Script', Georgia, serif" font-size="30" font-style="italic" fill="url(#oro)">AL</text>
 </svg>

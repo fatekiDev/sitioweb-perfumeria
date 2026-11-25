@@ -22,12 +22,12 @@ export default function Categorias() {
         <div>
           <Eyebrow>Comprar por categoría</Eyebrow>
           <Titulo className="mt-4">
-            Todo lo que <span className="italic">te define</span>
+            Encuentra <span className="texto-oro italic">tu estilo</span>
           </Titulo>
         </div>
         <p className="max-w-sm text-piedra">
-          Más que una perfumería: joyas, relojes y objetos que completan tu
-          estilo, todo en un solo lugar.
+          Del oud más intenso a los clásicos de diseñador, y accesorios para
+          completar tu look. Todo en un solo lugar.
         </p>
       </Reveal>
 
@@ -57,7 +57,7 @@ export default function Categorias() {
                       {cat.bajada} · {cantidad} productos
                     </p>
                   </div>
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-md transition-all duration-300 group-hover:bg-white group-hover:text-tinta">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/20 backdrop-blur-md transition-all duration-300 group-hover:bg-oro group-hover:text-crema">
                     <IconoFlecha className="h-4 w-4 -rotate-45 transition-transform duration-300 group-hover:rotate-0" />
                   </span>
                 </div>

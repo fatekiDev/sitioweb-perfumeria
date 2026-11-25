@@ -7,7 +7,7 @@ import { SITE, whatsappLink } from '../data/site'
 import { Boton, Eyebrow, Reveal, Titulo } from './ui'
 import {
   IconoCamion,
-  IconoEstrella,
+  IconoInstagram,
   IconoFlecha,
   IconoRegalo,
   IconoReloj,
@@ -45,10 +45,10 @@ export function Beneficios() {
 // Banner oscuro para la campaña de regalos
 export function Regalos() {
   const { setVistaRapida, irACategoria } = useTienda()
-  const set = PRODUCTOS.find((p) => p.id === 'set-el-ella')
+  const set = PRODUCTOS.find((p) => p.id === 'set-regalo')
 
   return (
-    <section className="grano relative overflow-hidden bg-noche text-crema">
+    <section className="grano relative overflow-hidden bg-noche text-tinta">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-20 md:px-8 md:py-28 lg:grid-cols-2 lg:gap-20">
         <Reveal className="relative order-2 lg:order-1">
           <div className="grid grid-cols-5 gap-3">
@@ -67,18 +67,17 @@ export function Regalos() {
         </Reveal>
 
         <Reveal className="order-1 lg:order-2">
-          <Eyebrow className="!text-oro-claro">Temporada de regalos</Eyebrow>
+          <Eyebrow>Temporada de regalos</Eyebrow>
           <Titulo className="mt-5 md:text-7xl">
-            Regalos que <span className="italic text-oro-claro">se recuerdan</span>
+            Regalos que <span className="texto-oro italic">dejan huella</span>
           </Titulo>
-          <p className="mt-6 max-w-md leading-relaxed text-crema/70">
-            Combina una fragancia con una joya y nosotros hacemos el resto:
-            envoltorio artesanal, tarjeta escrita a mano y despacho el mismo día
-            en Santiago.
+          <p className="mt-6 max-w-md leading-relaxed text-tinta/70">
+            Combina un perfume con un accesorio y arma el regalo perfecto. Te
+            ayudamos a elegir por WhatsApp y lo enviamos a todo Chile.
           </p>
 
-          <ul className="mt-8 space-y-3 text-sm text-crema/80">
-            {['Envoltorio de regalo sin costo', 'Cambios hasta 30 días después', 'Gift cards desde $20.000'].map((t) => (
+          <ul className="mt-8 space-y-3 text-sm text-tinta/80">
+            {['Sets listos para regalar', 'Envíos a todo Chile', 'Sorteos todos los meses en Instagram'].map((t) => (
               <li key={t} className="flex items-center gap-3">
                 <span className="text-oro-claro">✦</span> {t}
               </li>
@@ -87,7 +86,7 @@ export function Regalos() {
 
           <div className="mt-10 flex flex-wrap gap-3">
             <Boton variante="claro" onClick={() => setVistaRapida(set)}>
-              Ver Set Él & Ella <IconoFlecha className="h-4 w-4" />
+              Ver set de regalo <IconoFlecha className="h-4 w-4" />
             </Boton>
             <Boton variante="contornoClaro" onClick={() => irACategoria('regalos')}>
               Todos los regalos
@@ -107,26 +106,23 @@ export function Resenas() {
           <div>
             <Eyebrow>Opiniones</Eyebrow>
             <Titulo className="mt-4">
-              Clientes que <span className="italic">vuelven</span>
+              Clientes que <span className="texto-oro italic">vuelven</span>
             </Titulo>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="font-display text-6xl">4,9</span>
-            <div>
-              <span className="flex text-oro">
-                {[1, 2, 3, 4, 5].map((n) => (
-                  <IconoEstrella key={n} className="h-4 w-4" />
-                ))}
-              </span>
-              <span className="text-xs text-piedra">+1.200 reseñas verificadas</span>
-            </div>
-          </div>
+          <a
+            href={SITE.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-sm text-piedra hover:text-oro"
+          >
+            <IconoInstagram className="h-4 w-4" /> Más clientes felices en {SITE.instagramUsuario}
+          </a>
         </Reveal>
 
         <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           {RESENAS.map((r, i) => (
             <Reveal key={r.autor} delay={i * 0.08}>
-              <figure className="flex h-full flex-col rounded-3xl border border-linea bg-white/60 p-7 transition-shadow hover:shadow-[0_20px_50px_-25px_rgba(28,25,23,0.35)]">
+              <figure className="flex h-full flex-col rounded-3xl border border-linea bg-arena/60 p-7 transition-shadow hover:border-oro/40">
                 <span className="font-display text-6xl leading-none text-oro">“</span>
                 <blockquote className="-mt-4 flex-1 text-sm leading-relaxed">{r.texto}</blockquote>
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-linea pt-5">
@@ -155,8 +151,8 @@ export function Tienda() {
       <div className="grid overflow-hidden rounded-[2rem] bg-arena lg:grid-cols-2">
         <Reveal className="relative min-h-80">
           <img
-            src={foto('1788953324777-3d98984c0fa0', 1200)}
-            alt="Interior de la tienda"
+            src={foto('1721068642990-09a06f8fe261', 1200)}
+            alt="Perfumes sobre seda dorada"
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -164,11 +160,11 @@ export function Tienda() {
         <div className="p-8 md:p-14">
           <Eyebrow>Visítanos</Eyebrow>
           <Titulo className="mt-4">
-            Ven a <span className="italic">probarlo todo</span>
+            Ven a <span className="texto-oro italic">probarlos</span>
           </Titulo>
           <p className="mt-5 max-w-md text-piedra">
-            En nuestra tienda puedes probar cada fragancia con calma, recibir
-            asesoría personalizada y retirar tus compras online el mismo día.
+            En nuestra tienda puedes probar más de 150 fragancias con calma,
+            recibir asesoría y retirar tus pedidos.
           </p>
 
           <dl className="mt-10 grid gap-8 sm:grid-cols-2">
@@ -215,15 +211,15 @@ export function Newsletter() {
 
   return (
     <section className="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-28">
-      <Reveal className="relative overflow-hidden rounded-[2rem] border border-linea bg-white/60 px-6 py-14 text-center md:px-16">
-        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-oro-claro/30 blur-3xl" />
+      <Reveal className="relative overflow-hidden rounded-[2rem] border border-linea bg-arena/60 px-6 py-14 text-center md:px-16">
+        <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-fucsia/25 blur-3xl" />
         <Eyebrow>Club {SITE.nombre}</Eyebrow>
         <p className="mx-auto mt-4 max-w-2xl font-display text-4xl leading-tight md:text-5xl">
-          10% de descuento en tu <span className="italic">primera compra</span>
+          Sorteos, lanzamientos y <span className="texto-oro italic">ofertas exclusivas</span>
         </p>
         <p className="mx-auto mt-4 max-w-md text-sm text-piedra">
-          Lanzamientos, preventas y regalos exclusivos para miembros. Sin spam,
-          lo prometemos.
+          Entérate primero de los nuevos perfumes árabes, los sorteos del mes y
+          los descuentos de fechas como el Cyber. Sin spam.
         </p>
         {enviado ? (
           <motion.p
@@ -231,7 +227,7 @@ export function Newsletter() {
             animate={{ opacity: 1, y: 0 }}
             className="mt-8 font-display text-2xl text-oro"
           >
-            ¡Bienvenida/o al club! Revisa tu correo ✦
+            ¡Listo! Ya eres parte del club ✦
           </motion.p>
         ) : (
           <form

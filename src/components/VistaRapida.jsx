@@ -1,13 +1,14 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { useTienda } from '../context/Tienda'
-import { whatsappLink } from '../data/site'
+import { esPerfume } from '../data/productos'
+import { SITE, whatsappLink } from '../data/site'
 import { precio } from '../utils/formato'
 import { Estrellas, ImagenProducto } from './ui'
 import { IconoCerrar, IconoCorazon, IconoMas, IconoMenos, IconoWhatsapp } from './Iconos'
 
 const etiquetaOpcion = (producto) => {
-  if (producto.categoria === 'perfumes') return 'Tamaño'
+  if (esPerfume(producto)) return 'Tamaño'
   if (producto.variantes[0].label.startsWith('Talla')) return 'Talla'
   if (producto.variantes[0].label.endsWith('cm')) return 'Largo'
   return 'Opción'
@@ -47,10 +48,10 @@ function Contenido({ producto }) {
 
   return (
     <>
-      <div className="relative aspect-square bg-gradient-to-b from-arena to-oro-claro/30 md:aspect-auto md:min-h-[34rem]">
+      <div className="relative aspect-square bg-[radial-gradient(circle_at_50%_40%,#2f1b28,#110d0f_75%)] md:aspect-auto md:min-h-[34rem]">
         <ImagenProducto producto={producto} tamano="grande" className="absolute inset-0" />
         {producto.etiqueta && (
-          <span className="absolute left-5 top-5 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
+          <span className="absolute left-5 top-5 rounded-full bg-crema/80 px-3 py-1 text-[10px] font-bold uppercase tracking-wider">
             {producto.etiqueta}
           </span>
         )}
@@ -72,7 +73,7 @@ function Contenido({ producto }) {
           )}
         </p>
         <p className="mt-1 text-xs text-piedra">
-          o 6 cuotas sin interés de {precio(Math.round(actual.precio / 6))}
+          o {SITE.cuotas} cuotas sin interés de {precio(Math.round(actual.precio / SITE.cuotas))}
         </p>
 
         <p className="mt-5 text-sm leading-relaxed text-piedra">{producto.descripcion}</p>
@@ -90,7 +91,7 @@ function Contenido({ producto }) {
                   onClick={() => setVariante(v.label)}
                   aria-pressed={variante === v.label}
                   className={`rounded-full border px-4 py-2 text-sm transition-colors ${
-                    variante === v.label ? 'border-tinta bg-tinta text-crema' : 'border-linea hover:border-tinta/50'
+                    variante === v.label ? 'border-oro bg-oro text-crema' : 'border-linea hover:border-tinta/50'
                   }`}
                 >
                   {v.label}
@@ -128,7 +129,7 @@ function Contenido({ producto }) {
               agregar(producto, variante, cantidad)
               setVistaRapida(null)
             }}
-            className="flex-1 rounded-full bg-tinta text-sm font-semibold text-crema transition-colors hover:bg-oro"
+            className="flex-1 rounded-full bg-oro text-sm font-semibold text-crema transition-colors hover:bg-oro-claro"
           >
             Agregar a la bolsa
           </button>
@@ -147,7 +148,7 @@ function Contenido({ producto }) {
           href={whatsappLink(consulta)}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 flex items-center justify-center gap-2 rounded-full border border-emerald-600/30 py-3 text-sm font-medium text-emerald-700 transition-colors hover:bg-emerald-50"
+          className="mt-3 flex items-center justify-center gap-2 rounded-full border border-emerald-500/40 py-3 text-sm font-medium text-emerald-400 transition-colors hover:bg-emerald-500/10"
         >
           <IconoWhatsapp className="h-4 w-4" /> Consultar por WhatsApp
         </a>
@@ -231,7 +232,7 @@ export default function VistaRapida({ producto }) {
           type="button"
           onClick={() => setVistaRapida(null)}
           aria-label="Cerrar"
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 shadow transition-transform hover:rotate-90"
+          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-crema/80 shadow transition-transform hover:rotate-90"
         >
           <IconoCerrar className="h-4 w-4" />
         </button>

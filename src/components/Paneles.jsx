@@ -53,7 +53,7 @@ function Cajon({ titulo, lado = 'derecha', onCerrar, children, pie }) {
           </button>
         </div>
         <div className="flex-1 overflow-y-auto">{children}</div>
-        {pie && <div className="border-t border-linea bg-white/60 p-6">{pie}</div>}
+        {pie && <div className="border-t border-linea bg-arena/60 p-6">{pie}</div>}
       </motion.aside>
     </motion.div>
   )
@@ -110,7 +110,7 @@ function Carrito() {
               href={whatsappLink(mensaje)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 flex items-center justify-center gap-2 rounded-full bg-tinta py-4 text-sm font-semibold text-crema transition-colors hover:bg-oro"
+              className="mt-5 flex items-center justify-center gap-2 rounded-full bg-oro py-4 text-sm font-semibold text-crema transition-colors hover:bg-oro-claro"
             >
               <IconoWhatsapp className="h-4 w-4" /> Finalizar pedido por WhatsApp
             </a>
@@ -126,7 +126,7 @@ function Carrito() {
       }
     >
       {items.length === 0 ? (
-        <Vacio icono={IconoBolsa} titulo="Tu bolsa está vacía" texto="Descubre perfumes, joyas y regalos para ti." />
+        <Vacio icono={IconoBolsa} titulo="Tu bolsa está vacía" texto="Descubre perfumes árabes, de diseñador y accesorios." />
       ) : (
         <>
           <div className="border-b border-linea px-6 py-4">
@@ -136,7 +136,7 @@ function Carrito() {
                   Te faltan <strong>{precio(falta)}</strong> para el envío gratis
                 </>
               ) : (
-                <strong className="text-emerald-700">¡Tienes envío gratis! ✦</strong>
+                <strong className="text-emerald-400">¡Tienes envío gratis! ✦</strong>
               )}
             </p>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-arena">
@@ -268,7 +268,7 @@ function Busqueda() {
 
   const q = normalizar(texto.trim())
   const resultados = q ? PRODUCTOS.filter((p) => textoBuscable(p).includes(q)).slice(0, 6) : []
-  const sugerencias = ['Vainilla', 'Oro', 'Perla', 'Fresco', 'Regalo', 'Armani']
+  const sugerencias = ['Oud', 'Vainilla', 'Árabe', 'Fresco', 'Regalo', 'Armani']
 
   return (
     <motion.div {...fondo} className="fixed inset-0 z-[60] bg-tinta/40 backdrop-blur-sm" onClick={() => setPanel(null)}>

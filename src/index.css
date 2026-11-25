@@ -1,20 +1,26 @@
 @import "tailwindcss";
 
 /*
-  Paleta de la marca. Para adaptar la demo a otra tienda, basta con
-  cambiar estos valores (y los textos de src/data/site.js).
+  Paleta de Aura Lux, tomada de su logo e Instagram:
+  negro, dorado del monograma, rosa malva del nombre y el fucsia de la fachada.
+  Los nombres de los tokens son los de la plantilla: "crema" es el fondo y
+  "tinta" el texto, aunque aquí el tema sea oscuro.
 */
 @theme {
-  --color-crema: #f7f3ee;   /* fondo principal */
-  --color-arena: #efe8df;   /* superficies y fondos de producto */
-  --color-linea: #e3dacd;   /* bordes */
-  --color-tinta: #1c1917;   /* texto principal y botones */
-  --color-piedra: #78716c;  /* texto secundario */
-  --color-oro: #a8834f;     /* acento */
-  --color-oro-claro: #d6b98a;
-  --color-noche: #151311;   /* secciones oscuras */
+  --color-crema: #0c0a0b;   /* fondo principal (negro) */
+  --color-arena: #171214;   /* superficies y fondos de producto */
+  --color-linea: #2d2427;   /* bordes */
+  --color-tinta: #f4ece4;   /* texto principal (marfil) */
+  --color-piedra: #a99ca0;  /* texto secundario */
+  --color-oro: #d2ab5c;     /* dorado del monograma */
+  --color-oro-claro: #ecd49b;
+  --color-rosa: #c98aa0;    /* rosa malva de "AURA LUX" */
+  --color-fucsia: #c2296f;  /* fachada de la tienda */
+  --color-noche: #1a0e17;   /* secciones destacadas (ciruela) */
 
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-logo: "Cinzel", ui-serif, Georgia, serif;
+  --font-script: "Pinyon Script", cursive;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --animate-marquee: marquee 40s linear infinite;
@@ -27,6 +33,7 @@
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
@@ -42,8 +49,16 @@ section[id] {
 }
 
 ::selection {
-  background: var(--color-oro-claro);
-  color: var(--color-tinta);
+  background: var(--color-oro);
+  color: var(--color-crema);
+}
+
+/* Texto con degradado dorado, como el monograma del logo */
+.texto-oro {
+  background: linear-gradient(180deg, #f3dea6 0%, #d2ab5c 45%, #9c7433 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 /* Scroll horizontal sin barra visible (carruseles) */
@@ -54,7 +69,7 @@ section[id] {
   display: none;
 }
 
-/* Textura sutil de grano para las secciones oscuras */
+/* Textura sutil de grano para las secciones destacadas */
 .grano {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
 }

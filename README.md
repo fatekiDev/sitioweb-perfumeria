@@ -1,8 +1,19 @@
-# Nácar · Demo de tienda para perfumerías
+# Aura Lux · Propuesta de sitio web
 
-Sitio de demostración para ofrecer a perfumerías y joyerías: una tienda moderna con
-catálogo, carrito y pedidos por WhatsApp. La marca **Nácar** es ficticia y se cambia
-en minutos para presentarla a cada cliente.
+Demo de tienda online preparada para presentarle a **Aura Lux**
+([@aura.lux.cl](https://www.instagram.com/aura.lux.cl/)): perfumes árabes, de
+diseñador y de nicho, y accesorios. Es una **propuesta**, no el sitio oficial de la
+tienda (por eso lleva `noindex`).
+
+- **Identidad:** recreada a partir de su logo e Instagram. Negro de fondo, dorado del monograma "AL", rosa malva del nombre y el fucsia de su fachada.
+- **Tipografías:** Pinyon Script para el monograma, Cinzel para "AURA LUX", Cormorant Garamond para los títulos y Manrope para el texto.
+
+Antes de publicarla, confirma con la tienda los datos marcados como
+`por confirmar` en `src/data/site.js`: WhatsApp, dirección, horario y monto de
+envío gratis. También reemplaza las reseñas de ejemplo, los precios y las fotos
+de referencia por los de la tienda.
+
+> La versión genérica de la plantilla (marca ficticia **Nácar**) está en la rama `main`.
 
 > Nació como la landing de *calmwaters_decants* y se rediseñó como plantilla
 > para perfumerías y joyerías.

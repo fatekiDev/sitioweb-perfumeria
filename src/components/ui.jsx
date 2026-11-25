@@ -45,7 +45,7 @@ export function ImagenProducto({ producto, className = '', tamano = 'normal' }) 
       className={
         'h-full w-full transition-transform duration-700 ease-out ' +
         (contener
-          ? `object-contain drop-shadow-[0_18px_25px_rgba(28,25,23,0.18)] ${tamano === 'grande' ? 'p-10' : 'p-6 md:p-8'}`
+          ? `object-contain drop-shadow-[0_18px_25px_rgba(0,0,0,0.55)] ${tamano === 'grande' ? 'p-10' : 'p-6 md:p-8'}`
           : 'object-cover') +
         ' ' +
         className
@@ -73,10 +73,10 @@ export function Estrellas({ rating, resenas, className = '' }) {
 export function Boton({ children, variante = 'solido', className = '', as = 'button', ...props }) {
   const Componente = as
   const estilos = {
-    solido: 'bg-tinta text-crema hover:bg-oro',
-    contorno: 'border border-tinta/80 text-tinta hover:bg-tinta hover:text-crema',
-    claro: 'bg-crema text-tinta hover:bg-oro-claro',
-    contornoClaro: 'border border-crema/40 text-crema hover:bg-crema hover:text-tinta',
+    solido: 'bg-oro text-crema hover:bg-oro-claro',
+    contorno: 'border border-tinta/50 text-tinta hover:border-oro hover:text-oro',
+    claro: 'bg-oro text-crema hover:bg-oro-claro',
+    contornoClaro: 'border border-tinta/40 text-tinta hover:border-oro hover:text-oro',
   }
   return (
     <Componente

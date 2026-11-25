@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CATEGORIAS, PRODUCTOS, precioDesde, textoBuscable } from '../data/productos'
+import { CATEGORIAS, CATEGORIAS_PERFUME, PRODUCTOS, precioDesde, textoBuscable } from '../data/productos'
 import { useTienda } from '../context/Tienda'
 import { normalizar } from '../utils/formato'
 import ProductCard from './ProductCard'
@@ -34,13 +34,13 @@ export default function Catalogo() {
   const cambiarCategoria = (id) => {
     setCategoria(id)
     setVisibles(POR_PAGINA)
-    if (id !== 'perfumes') setGenero('Todos')
+    if (!CATEGORIAS_PERFUME.includes(id)) setGenero('Todos')
   }
 
   const pestañas = [{ id: 'todos', nombre: 'Todo' }, ...CATEGORIAS]
 
   return (
-    <section id="catalogo" className="bg-white/50 py-20 md:py-28">
+    <section id="catalogo" className="bg-arena/40 py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
         <Reveal className="text-center">
           <Eyebrow>Catálogo</Eyebrow>
@@ -68,7 +68,7 @@ export default function Catalogo() {
                 {activa && (
                   <motion.span
                     layoutId="pestaña-activa"
-                    className="absolute inset-0 rounded-full bg-tinta"
+                    className="absolute inset-0 rounded-full bg-oro"
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
                   />
                 )}
@@ -98,7 +98,7 @@ export default function Catalogo() {
           </label>
 
           <div className="flex flex-wrap items-center gap-2">
-            {categoria === 'perfumes' &&
+            {CATEGORIAS_PERFUME.includes(categoria) &&
               ['Todos', 'Mujer', 'Hombre', 'Unisex'].map((g) => (
                 <button
                   key={g}

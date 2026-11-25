@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { QUIZ } from '../data/contenido'
-import { PRODUCTOS } from '../data/productos'
+import { PRODUCTOS, esPerfume } from '../data/productos'
 import ProductCard from './ProductCard'
 import { Eyebrow, Reveal, Titulo } from './ui'
 import { IconoFlecha } from './Iconos'
@@ -10,7 +10,7 @@ const FAMILIAS = {
   'Dulce y cálido': ['Dulce'],
   'Fresco y limpio': ['Fresco', 'Cítrico'],
   'Floral y suave': ['Floral'],
-  'Intenso y ambarado': ['Ambarado', 'Dulce'],
+  'Oud e intenso': ['Oud', 'Dulce'],
 }
 
 // Puntaje simple: familia pesa más que género y ocasión
@@ -18,7 +18,7 @@ function recomendar({ genero, familia, ocasion }) {
   const generoBuscado = genero?.includes('mujer') ? 'Mujer' : genero?.includes('hombre') ? 'Hombre' : null
   const ocasionBuscada = ocasion === 'Día a día' ? 'Día' : 'Noche'
 
-  return PRODUCTOS.filter((p) => p.categoria === 'perfumes')
+  return PRODUCTOS.filter(esPerfume)
     .map((p) => {
       let puntos = 0
       if (FAMILIAS[familia]?.includes(p.familia)) puntos += FAMILIAS[familia].indexOf(p.familia) === 0 ? 4 : 3
@@ -50,16 +50,16 @@ export default function Quiz() {
 
   return (
     <section id="quiz" className="relative overflow-hidden bg-arena py-20 md:py-28">
-      <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-oro-claro/40 blur-3xl" />
+      <div className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-fucsia/20 blur-[120px]" />
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>
           <Eyebrow>Test olfativo · 30 segundos</Eyebrow>
           <Titulo className="mt-4">
-            Encuentra tu <span className="italic">aroma ideal</span>
+            Encuentra tu <span className="texto-oro italic">aroma ideal</span>
           </Titulo>
           <p className="mt-6 max-w-sm leading-relaxed text-piedra">
-            Responde tres preguntas y te recomendamos las fragancias que mejor
-            van contigo. Si quieres, pruébalas primero en formato decant.
+            Responde tres preguntas y te recomendamos fragancias árabes, de
+            diseñador o de nicho que van contigo.
           </p>
 
           {/* Progreso */}
@@ -67,7 +67,7 @@ export default function Quiz() {
             {QUIZ.map((q, i) => (
               <span key={q.id} className="h-1 flex-1 overflow-hidden rounded-full bg-linea">
                 <motion.span
-                  className="block h-full bg-tinta"
+                  className="block h-full bg-oro"
                   animate={{ width: paso > i ? '100%' : '0%' }}
                   transition={{ duration: 0.5 }}
                 />
@@ -88,7 +88,7 @@ export default function Quiz() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-[2rem] bg-crema p-6 shadow-[0_30px_60px_-30px_rgba(28,25,23,0.3)] md:p-10"
+                className="rounded-[2rem] bg-crema p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] md:p-10"
               >
                 <p className="font-display text-3xl md:text-4xl">{QUIZ[paso].pregunta}</p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -97,7 +97,7 @@ export default function Quiz() {
                       key={opcion}
                       type="button"
                       onClick={() => responder(QUIZ[paso].id, opcion)}
-                      className="group flex items-center justify-between rounded-2xl border border-linea bg-white/60 px-5 py-5 text-left text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-tinta hover:bg-tinta hover:text-crema"
+                      className="group flex items-center justify-between rounded-2xl border border-linea bg-arena/60 px-5 py-5 text-left text-sm font-medium transition-all hover:-translate-y-0.5 hover:border-oro hover:bg-oro hover:text-crema"
                     >
                       {opcion}
                       <IconoFlecha className="h-4 w-4 opacity-0 transition-opacity group-hover:opacity-100" />
@@ -121,11 +121,11 @@ export default function Quiz() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5 }}
-                className="rounded-[2rem] bg-crema p-5 shadow-[0_30px_60px_-30px_rgba(28,25,23,0.3)] md:p-8"
+                className="rounded-[2rem] bg-crema p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] md:p-8"
               >
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <p className="font-display text-3xl md:text-4xl">
-                    Tus fragancias <span className="italic text-oro">recomendadas</span>
+                    Tus fragancias <span className="texto-oro italic">recomendadas</span>
                   </p>
                   <button
                     type="button"

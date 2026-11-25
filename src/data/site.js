@@ -1,38 +1,40 @@
 /*
   Configuración de la tienda.
-  Cambia estos datos para presentar la demo a otra perfumería:
-  nombre, contacto, dirección y mensajes comerciales.
+  Demo preparada para Aura Lux (@aura.lux.cl).
+  Los datos marcados con "por confirmar" hay que validarlos con la tienda.
 */
 export const SITE = {
-  nombre: 'Nácar',
-  rubro: 'Perfumería & Joyería',
-  eslogan: 'Fragancias, joyas y regalos que se recuerdan.',
+  nombre: 'Aura Lux',
+  monograma: 'AL',
+  rubro: 'Perfumes & Accesorios',
+  eslogan: 'Más de 150 fragancias árabes, de diseñador y de nicho. Accesorios con estilo y los mejores precios.',
 
-  // Número en formato internacional, sin "+" ni espacios
-  whatsapp: '56912345678',
-  instagram: 'https://www.instagram.com/',
-  correo: 'hola@nacar.cl',
-  telefono: '+56 9 1234 5678',
+  // Por confirmar: número en formato internacional, sin "+" ni espacios
+  whatsapp: '56900000000',
+  instagram: 'https://www.instagram.com/aura.lux.cl/',
+  instagramUsuario: '@aura.lux.cl',
+  correo: 'contacto@auralux.cl', // por confirmar
+  telefono: '+56 9 0000 0000', // por confirmar
 
   tienda: {
-    direccion: 'Av. Providencia 2124, local 12',
-    comuna: 'Providencia, Santiago',
+    direccion: 'Dirección de la tienda', // por confirmar
+    comuna: 'Chile',
     horario: [
-      ['Lunes a viernes', '10:00 – 20:00'],
-      ['Sábado', '10:00 – 18:00'],
+      ['Lunes a viernes', '10:30 – 19:30'], // por confirmar
+      ['Sábado', '11:00 – 18:00'],
       ['Domingo', 'Cerrado'],
     ],
-    mapa: 'https://maps.google.com/?q=Av.+Providencia+2124,+Providencia',
+    mapa: 'https://maps.google.com/?q=Aura+Lux+Perfumes',
   },
 
-  envioGratisDesde: 50000,
-  cuotas: 6,
+  envioGratisDesde: 60000, // por confirmar
+  cuotas: 3,
 
   avisos: [
-    'Envío gratis en compras sobre $50.000',
-    'Hasta 6 cuotas sin interés',
-    'Envoltorio de regalo sin costo',
-    'Retiro en tienda el mismo día',
+    '+150 fragancias árabes, diseñador y nicho',
+    'Envíos a todo Chile',
+    'Sorteos todos los meses en Instagram',
+    'Variedad y los mejores precios',
   ],
 
   autor: {
@@ -46,10 +48,10 @@ export const whatsappLink = (mensaje = '') =>
 
 // Menú principal: las categorías filtran el catálogo, el resto son anclas
 export const LINKS = [
-  { label: 'Perfumes', categoria: 'perfumes' },
-  { label: 'Joyería', categoria: 'joyeria' },
-  { label: 'Relojes', categoria: 'relojes' },
-  { label: 'Regalos', categoria: 'regalos' },
+  { label: 'Árabes', categoria: 'arabes' },
+  { label: 'Diseñador', categoria: 'disenador' },
+  { label: 'Nicho', categoria: 'nicho' },
+  { label: 'Accesorios', categoria: 'accesorios' },
   { label: 'Tu aroma ideal', href: '#quiz' },
   { label: 'Tienda', href: '#tienda' },
 ]
