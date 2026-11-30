@@ -8,9 +8,9 @@ import { IconoFlecha } from './Iconos'
 
 const FAMILIAS = {
   'Dulce y cálido': ['Dulce'],
-  'Fresco y limpio': ['Fresco', 'Cítrico'],
-  'Floral y suave': ['Floral'],
-  'Oud e intenso': ['Oud', 'Dulce'],
+  'Fresco y limpio': ['Fresco', 'Amaderado'],
+  'Floral y suave': ['Floral', 'Fresco'],
+  'Intenso y especiado': ['Especiado', 'Amaderado', 'Dulce'],
 }
 
 // Puntaje simple: familia pesa más que género y ocasión
@@ -26,7 +26,7 @@ function recomendar({ genero, familia, ocasion }) {
       if (generoBuscado && p.genero === 'Unisex') puntos += 1
       if (generoBuscado && p.genero !== generoBuscado && p.genero !== 'Unisex') puntos -= 3
       if (p.ocasion === ocasionBuscada) puntos += 1
-      return { p, puntos: puntos + p.rating / 10 }
+      return { p, puntos: puntos + (p.destacado ? 0.1 : 0) }
     })
     .sort((a, b) => b.puntos - a.puntos)
     .slice(0, 3)
@@ -58,8 +58,8 @@ export default function Quiz() {
             Encuentra tu <span className="texto-oro italic">aroma ideal</span>
           </Titulo>
           <p className="mt-6 max-w-sm leading-relaxed text-piedra">
-            Responde tres preguntas y te recomendamos fragancias árabes, de
-            diseñador o de nicho que van contigo.
+            Responde tres preguntas y te recomendamos fragancias de nuestra
+            tienda que van contigo. Luego ven a probarlas a Serrano 456.
           </p>
 
           {/* Progreso */}
@@ -88,7 +88,7 @@ export default function Quiz() {
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: -40 }}
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-[2rem] bg-crema p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] md:p-10"
+                className="rounded-[2rem] bg-crema p-6 shadow-[0_30px_60px_-30px_rgba(46,38,41,0.3)] md:p-10"
               >
                 <p className="font-display text-3xl md:text-4xl">{QUIZ[paso].pregunta}</p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -121,7 +121,7 @@ export default function Quiz() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.5 }}
-                className="rounded-[2rem] bg-crema p-5 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.8)] md:p-8"
+                className="rounded-[2rem] bg-crema p-5 shadow-[0_30px_60px_-30px_rgba(46,38,41,0.3)] md:p-8"
               >
                 <div className="flex flex-wrap items-end justify-between gap-4">
                   <p className="font-display text-3xl md:text-4xl">

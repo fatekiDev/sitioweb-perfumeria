@@ -1,17 +1,18 @@
-# Aura Lux · Propuesta de sitio web
+# Mair Aromas Castro · Propuesta de sitio web
 
-Demo de tienda online preparada para presentarle a **Aura Lux**
-([@aura.lux.cl](https://www.instagram.com/aura.lux.cl/)): perfumes árabes, de
-diseñador y de nicho, y accesorios. Es una **propuesta**, no el sitio oficial de la
-tienda (por eso lleva `noindex`).
+Demo de tienda online preparada para presentarle a **Mair Aromas**
+([@mair_aromas_castro](https://www.instagram.com/mair_aromas_castro/)), perfumería
+y boutique en Serrano 456, Castro (Chiloé): perfumes de diseñador y nicho,
+carteras, relojes, maquillaje y sets de regalo. Es una **propuesta**, no el sitio
+oficial de la tienda (por eso lleva `noindex`).
 
-- **Identidad:** recreada a partir de su logo e Instagram. Negro de fondo, dorado del monograma "AL", rosa malva del nombre y el fucsia de su fachada.
-- **Tipografías:** Pinyon Script para el monograma, Cinzel para "AURA LUX", Cormorant Garamond para los títulos y Manrope para el texto.
+- **Identidad:** recreada a partir de su logo: frasco redondo turquesa (#4EB1A6) y "Mair" en cursiva rosa malva (#A56E81) sobre blanco.
+- **Tipografías:** Great Vibes para "Mair", Cormorant Garamond para títulos y Manrope para el texto.
+- **Catálogo real:** solo productos que la tienda mostró en su Instagram (Top 7 de perfumes de hombre, Versace Crystal Emerald, Xerjoff Naxos, Victoria's Secret, set Lancôme × Barbara Cox, sets de regalo, gift card y carteras Calvin Klein / Marc Jacobs).
+- **Sin precios inventados:** la tienda no publica precios, así que se muestran como "Precio a consultar" y el pedido se envía a su WhatsApp. Si se agrega `precio` a una variante, el sitio vuelve a mostrar precios y subtotal.
+- **Fotos:** los productos se muestran con una ficha ilustrada (el frasco del logo en el color de cada perfume) hasta tener fotos propias; basta con agregar `imagen` al producto.
 
-Antes de publicarla, confirma con la tienda los datos marcados como
-`por confirmar` en `src/data/site.js`: WhatsApp, dirección, horario y monto de
-envío gratis. También reemplaza las reseñas de ejemplo, los precios y las fotos
-de referencia por los de la tienda.
+Dirección, horario y WhatsApp vienen de la biografía de su Instagram (`src/data/site.js`).
 
 > La versión genérica de la plantilla (marca ficticia **Nácar**) está en la rama `main`.
 

@@ -7,7 +7,7 @@ import Categorias from './components/Categorias'
 import Destacados from './components/Destacados'
 import Quiz from './components/Quiz'
 import Catalogo from './components/Catalogo'
-import { Beneficios, Newsletter, Regalos, Resenas, Tienda } from './components/Secciones'
+import { Beneficios, Newsletter, Regalos, Tienda } from './components/Secciones'
 import Footer, { BotonWhatsapp } from './components/Footer'
 import VistaRapida from './components/VistaRapida'
 import Paneles from './components/Paneles'
@@ -36,7 +36,6 @@ export default function App() {
           <Quiz />
           <Catalogo />
           <Beneficios />
-          <Resenas />
           <Tienda />
           <Newsletter />
         </main>

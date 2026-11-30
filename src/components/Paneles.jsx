@@ -81,73 +81,63 @@ function Vacio({ icono: Icono, titulo, texto }) {
 
 function Carrito() {
   const { items, subtotal, cambiarCantidad, setPanel, vaciar } = useTienda()
-  const falta = Math.max(0, SITE.envioGratisDesde - subtotal)
-  const progreso = Math.min(100, (subtotal / SITE.envioGratisDesde) * 100)
+  // Mientras haya productos sin precio publicado no mostramos un total
+  const conPrecio = items.every((i) => i.precio != null)
 
   const mensaje = [
-    `Hola ${SITE.nombre}! Quiero hacer este pedido:`,
+    `Hola ${SITE.nombre}! Quiero consultar por este pedido:`,
     '',
-    ...items.map((i) => `• ${i.cantidad} x ${i.producto.nombre} (${i.variante}) — ${precio(i.precio * i.cantidad)}`),
+    ...items.map(
+      (i) =>
+        `• ${i.cantidad} x ${i.producto.marca} ${i.producto.nombre}` +
+        (i.producto.variantes.length > 1 || i.precio != null ? ` (${i.variante})` : '') +
+        (i.precio != null ? ` — ${precio(i.precio * i.cantidad)}` : ''),
+    ),
     '',
-    `Subtotal: ${precio(subtotal)}`,
+    conPrecio ? `Subtotal: ${precio(subtotal)}` : '¿Me confirman precio y disponibilidad? Gracias!',
   ].join('\n')
 
   return (
     <Cajon
-      titulo={`Tu bolsa${items.length ? ` (${items.reduce((t, i) => t + i.cantidad, 0)})` : ''}`}
+      titulo={`Tu pedido${items.length ? ` (${items.reduce((t, i) => t + i.cantidad, 0)})` : ''}`}
       onCerrar={() => setPanel(null)}
       pie={
         items.length > 0 && (
           <>
-            <div className="flex items-baseline justify-between">
-              <span className="text-sm text-piedra">Subtotal</span>
-              <span className="text-2xl font-semibold">{precio(subtotal)}</span>
-            </div>
-            <p className="mt-1 text-xs text-piedra">
-              Envío y descuentos se calculan al confirmar el pedido.
-            </p>
+            {conPrecio ? (
+              <div className="flex items-baseline justify-between">
+                <span className="text-sm text-piedra">Subtotal</span>
+                <span className="text-2xl font-semibold">{precio(subtotal)}</span>
+              </div>
+            ) : (
+              <p className="text-sm text-piedra">
+                Envíanos tu pedido y te confirmamos precio y stock por WhatsApp.
+                Puedes retirarlo en Serrano 456, Castro.
+              </p>
+            )}
             <a
               href={whatsappLink(mensaje)}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-5 flex items-center justify-center gap-2 rounded-full bg-oro py-4 text-sm font-semibold text-crema transition-colors hover:bg-oro-claro"
             >
-              <IconoWhatsapp className="h-4 w-4" /> Finalizar pedido por WhatsApp
+              <IconoWhatsapp className="h-4 w-4" /> Enviar pedido por WhatsApp
             </a>
             <button
               type="button"
               onClick={vaciar}
               className="mt-3 w-full text-center text-xs text-piedra underline-offset-4 hover:underline"
             >
-              Vaciar bolsa
+              Vaciar pedido
             </button>
           </>
         )
       }
     >
       {items.length === 0 ? (
-        <Vacio icono={IconoBolsa} titulo="Tu bolsa está vacía" texto="Descubre perfumes árabes, de diseñador y accesorios." />
+        <Vacio icono={IconoBolsa} titulo="Tu pedido está vacío" texto="Descubre perfumes, carteras y sets de regalo." />
       ) : (
         <>
-          <div className="border-b border-linea px-6 py-4">
-            <p className="text-xs">
-              {falta > 0 ? (
-                <>
-                  Te faltan <strong>{precio(falta)}</strong> para el envío gratis
-                </>
-              ) : (
-                <strong className="text-emerald-400">¡Tienes envío gratis! ✦</strong>
-              )}
-            </p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-arena">
-              <motion.div
-                className="h-full rounded-full bg-gradient-to-r from-oro-claro to-oro"
-                animate={{ width: `${progreso}%` }}
-                transition={{ duration: 0.6 }}
-              />
-            </div>
-          </div>
-
           <ul className="divide-y divide-linea px-6">
             <AnimatePresence initial={false}>
               {items.map((item) => (
@@ -158,16 +148,18 @@ function Carrito() {
                   className="flex gap-4 py-5"
                 >
                   <div className="h-24 w-20 shrink-0 overflow-hidden rounded-xl bg-arena">
-                    <ImagenProducto producto={item.producto} className="!p-2" />
+                    <ImagenProducto producto={item.producto} mini />
                   </div>
                   <div className="flex flex-1 flex-col">
                     <div className="flex justify-between gap-2">
                       <div>
                         <p className="text-[10px] uppercase tracking-widest text-piedra">{item.producto.marca}</p>
                         <p className="font-display text-lg leading-tight">{item.producto.nombre}</p>
-                        <p className="text-xs text-piedra">{item.variante}</p>
+                        {item.producto.variantes.length > 1 && <p className="text-xs text-piedra">{item.variante}</p>}
                       </div>
-                      <p className="text-sm font-semibold">{precio(item.precio * item.cantidad)}</p>
+                      {item.precio != null && (
+                        <p className="text-sm font-semibold">{precio(item.precio * item.cantidad)}</p>
+                      )}
                     </div>
                     <div className="mt-auto flex items-center justify-between pt-2">
                       <div className="flex items-center rounded-full border border-linea">
@@ -233,12 +225,12 @@ function Favoritos() {
                 className="flex flex-1 items-center gap-4 text-left"
               >
                 <span className="h-20 w-16 shrink-0 overflow-hidden rounded-xl bg-arena">
-                  <ImagenProducto producto={p} className="!p-2" />
+                  <ImagenProducto producto={p} mini />
                 </span>
                 <span>
                   <span className="block text-[10px] uppercase tracking-widest text-piedra">{p.marca}</span>
                   <span className="block font-display text-lg leading-tight">{p.nombre}</span>
-                  <span className="block text-sm font-semibold">{precio(precioDesde(p))}</span>
+                  <span className="block text-xs text-oro">{precio(precioDesde(p))}</span>
                 </span>
               </button>
               <button
@@ -268,7 +260,7 @@ function Busqueda() {
 
   const q = normalizar(texto.trim())
   const resultados = q ? PRODUCTOS.filter((p) => textoBuscable(p).includes(q)).slice(0, 6) : []
-  const sugerencias = ['Oud', 'Vainilla', 'Árabe', 'Fresco', 'Regalo', 'Armani']
+  const sugerencias = ['Versace', 'Vainilla', 'Fresco', 'Regalo', 'Cartera', "Victoria's Secret"]
 
   return (
     <motion.div {...fondo} className="fixed inset-0 z-[60] bg-tinta/40 backdrop-blur-sm" onClick={() => setPanel(null)}>
@@ -353,13 +345,13 @@ function Busqueda() {
                     className="flex w-full items-center gap-4 rounded-2xl p-2 text-left transition-colors hover:bg-arena"
                   >
                     <span className="h-16 w-14 shrink-0 overflow-hidden rounded-xl bg-arena">
-                      <ImagenProducto producto={p} className="!p-1.5" />
+                      <ImagenProducto producto={p} mini />
                     </span>
                     <span className="flex-1">
                       <span className="block text-[10px] uppercase tracking-widest text-piedra">{p.marca}</span>
                       <span className="block font-display text-lg leading-tight">{p.nombre}</span>
                     </span>
-                    <span className="text-sm font-semibold">{precio(precioDesde(p))}</span>
+                    <span className="text-xs text-oro">{precio(precioDesde(p))}</span>
                   </button>
                 </li>
               ))}
@@ -439,10 +431,10 @@ function Aviso() {
           className="fixed inset-x-4 bottom-5 z-[80] mx-auto flex max-w-md items-center gap-3 rounded-2xl bg-tinta p-3 pr-4 text-crema shadow-2xl"
         >
           <span className="h-12 w-11 shrink-0 overflow-hidden rounded-lg bg-arena">
-            <ImagenProducto producto={aviso.producto} className="!p-1" />
+            <ImagenProducto producto={aviso.producto} mini className="!p-1" />
           </span>
           <span className="flex-1 text-sm">
-            <span className="block text-xs text-crema/60">Agregado a tu bolsa</span>
+            <span className="block text-xs text-crema/60">Agregado a tu pedido</span>
             {aviso.producto.nombre}
           </span>
           <button
@@ -450,7 +442,7 @@ function Aviso() {
             onClick={() => setPanel('carrito')}
             className="rounded-full bg-crema px-4 py-2 text-xs font-semibold text-tinta hover:bg-oro-claro"
           >
-            Ver bolsa
+            Ver pedido
           </button>
         </motion.div>
       )}

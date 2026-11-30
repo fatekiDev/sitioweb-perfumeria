@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { LINKS, SITE } from '../data/site'
 import { useTienda } from '../context/Tienda'
 import { IconoBolsa, IconoBuscar, IconoCorazon, IconoMenu } from './Iconos'
+import { Frasco } from './ui'
 
 function BarraAvisos() {
   const [indice, setIndice] = useState(0)
@@ -13,7 +14,7 @@ function BarraAvisos() {
   }, [])
 
   return (
-    <div className="relative h-9 overflow-hidden bg-gradient-to-r from-noche via-fucsia/40 to-noche text-[10px] font-medium uppercase tracking-[0.12em] text-oro-claro sm:text-[11px] sm:tracking-[0.2em]">
+    <div className="relative h-9 overflow-hidden bg-oro text-[10px] font-medium uppercase tracking-[0.12em] text-crema sm:text-[11px] sm:tracking-[0.2em]">
       <AnimatePresence mode="wait">
         <motion.p
           key={indice}
@@ -30,22 +31,17 @@ function BarraAvisos() {
   )
 }
 
-// Recreación del logo: monograma "AL" dorado en cursiva + "AURA LUX" en serif malva
+// Recreación del logo: frasco redondo turquesa + "Mair" en cursiva rosa + "Aromas"
 export function Logo({ grande = false }) {
   return (
-    <span className="flex items-center gap-2.5 leading-none">
-      <span
-        className={`texto-oro font-script ${grande ? 'text-6xl' : 'text-4xl md:text-5xl'} -mt-1 pr-1`}
-        aria-hidden="true"
-      >
-        {SITE.monograma}
-      </span>
+    <span className="flex items-center gap-2 leading-none">
+      <Frasco className={grande ? 'h-16 w-auto' : 'h-10 w-auto md:h-11'} />
       <span className="flex flex-col whitespace-nowrap">
-        <span className={`font-logo ${grande ? 'text-3xl' : 'text-base md:text-xl'} font-semibold tracking-[0.14em] text-rosa`}>
-          {SITE.nombre.toUpperCase()}
+        <span className={`font-script text-rosa ${grande ? 'text-6xl' : 'text-4xl md:text-[2.6rem]'} -mb-1 leading-[0.9]`}>
+          Mair
         </span>
-        <span className="mt-1 text-[7px] font-semibold uppercase tracking-[0.28em] text-piedra md:text-[8px] md:tracking-[0.32em]">
-          {SITE.rubro}
+        <span className={`font-display font-semibold text-oro ${grande ? 'text-xl tracking-[0.3em]' : 'text-[11px] tracking-[0.32em] md:text-xs'} uppercase`}>
+          Aromas
         </span>
       </span>
     </span>
@@ -92,7 +88,7 @@ export default function Header() {
       <div
         className={`border-b transition-all duration-300 ${
           conScroll
-            ? 'border-linea bg-crema/85 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] backdrop-blur-xl'
+            ? 'border-linea bg-crema/85 shadow-[0_8px_30px_-12px_rgba(46,38,41,0.18)] backdrop-blur-xl'
             : 'border-transparent bg-crema'
         }`}
       >
@@ -136,7 +132,7 @@ export default function Header() {
               className="mr-2 hidden items-center gap-3 rounded-full border border-linea bg-arena/60 py-2 pl-4 pr-5 text-sm text-piedra transition-colors hover:border-tinta/30 xl:flex"
             >
               <IconoBuscar className="h-4 w-4" />
-              Buscar perfumes, accesorios…
+              Buscar perfumes, carteras…
             </button>
             <BotonIcono
               etiqueta="Buscar"
@@ -154,7 +150,7 @@ export default function Header() {
               <IconoCorazon />
             </BotonIcono>
             <BotonIcono
-              etiqueta="Abrir bolsa de compras"
+              etiqueta="Abrir tu pedido"
               contador={unidades}
               onClick={() => setPanel('carrito')}
             >

@@ -7,8 +7,7 @@ import { IconoFlecha } from './Iconos'
 const TAMANOS = [
   'col-span-2 row-span-2 md:col-span-2 md:row-span-2',
   'col-span-2 md:col-span-2 md:row-span-2',
-  'col-span-1',
-  'col-span-1',
+  'col-span-2',
   'col-span-1',
   'col-span-1',
 ]
@@ -26,8 +25,8 @@ export default function Categorias() {
           </Titulo>
         </div>
         <p className="max-w-sm text-piedra">
-          Del oud más intenso a los clásicos de diseñador, y accesorios para
-          completar tu look. Todo en un solo lugar.
+          Los clásicos de diseñador, fragancias de nicho, carteras y sets
+          listos para regalar. Todo en Serrano 456.
         </p>
       </Reveal>
 

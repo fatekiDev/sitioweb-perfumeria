@@ -1,26 +1,25 @@
 @import "tailwindcss";
 
 /*
-  Paleta de Aura Lux, tomada de su logo e Instagram:
-  negro, dorado del monograma, rosa malva del nombre y el fucsia de la fachada.
-  Los nombres de los tokens son los de la plantilla: "crema" es el fondo y
-  "tinta" el texto, aunque aquí el tema sea oscuro.
+  Paleta de Mair Aromas, tomada de su logo: frasco turquesa y "Mair" en rosa
+  malva sobre fondo blanco. Los nombres de los tokens son los de la plantilla:
+  "oro" es el color de acento (turquesa) y "texto-oro" el degradado rosa.
 */
 @theme {
-  --color-crema: #0c0a0b;   /* fondo principal (negro) */
-  --color-arena: #171214;   /* superficies y fondos de producto */
-  --color-linea: #2d2427;   /* bordes */
-  --color-tinta: #f4ece4;   /* texto principal (marfil) */
-  --color-piedra: #a99ca0;  /* texto secundario */
-  --color-oro: #d2ab5c;     /* dorado del monograma */
-  --color-oro-claro: #ecd49b;
-  --color-rosa: #c98aa0;    /* rosa malva de "AURA LUX" */
-  --color-fucsia: #c2296f;  /* fachada de la tienda */
-  --color-noche: #1a0e17;   /* secciones destacadas (ciruela) */
+  --color-crema: #fdfbfa;   /* fondo principal */
+  --color-arena: #f6f0ef;   /* superficies */
+  --color-linea: #eadfe0;   /* bordes */
+  --color-tinta: #2e2629;   /* texto principal */
+  --color-piedra: #7a6b71;  /* texto secundario */
+  --color-oro: #2a8077;     /* turquesa del frasco (oscurecido para contraste) */
+  --color-oro-claro: #1f655e; /* turquesa hover */
+  --color-turquesa: #4eb1a6; /* turquesa exacto del logo */
+  --color-rosa: #a56e81;    /* rosa malva de "Mair" */
+  --color-fucsia: #ecc6d2;  /* rosa suave para halos y etiquetas */
+  --color-noche: #f7ebef;   /* secciones destacadas (rubor) */
 
   --font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-logo: "Cinzel", ui-serif, Georgia, serif;
-  --font-script: "Pinyon Script", cursive;
+  --font-script: "Great Vibes", cursive;
   --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
 
   --animate-marquee: marquee 40s linear infinite;
@@ -33,7 +32,7 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -49,13 +48,13 @@ section[id] {
 }
 
 ::selection {
-  background: var(--color-oro);
-  color: var(--color-crema);
+  background: var(--color-fucsia);
+  color: var(--color-tinta);
 }
 
-/* Texto con degradado dorado, como el monograma del logo */
+/* Texto con degradado rosa malva, como "Mair" en el logo */
 .texto-oro {
-  background: linear-gradient(180deg, #f3dea6 0%, #d2ab5c 45%, #9c7433 100%);
+  background: linear-gradient(180deg, #c48ea1 0%, #a56e81 50%, #7e4c5e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

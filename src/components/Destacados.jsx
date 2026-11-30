@@ -19,9 +19,9 @@ export default function Destacados() {
     <section id="destacados" className="py-20 md:py-28">
       <div className="mx-auto flex max-w-7xl items-end justify-between gap-6 px-4 md:px-8">
         <Reveal>
-          <Eyebrow>Favoritos de Aura Lux</Eyebrow>
+          <Eyebrow>Favoritos de Mair Aromas</Eyebrow>
           <Titulo className="mt-4">
-            Los más <span className="texto-oro italic">pedidos</span>
+            Lo que tenemos <span className="texto-oro italic">en tienda</span>
           </Titulo>
         </Reveal>
         <div className="hidden gap-2 md:flex">

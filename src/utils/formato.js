@@ -4,7 +4,8 @@ const clp = new Intl.NumberFormat('es-CL', {
   maximumFractionDigits: 0,
 })
 
-export const precio = (valor) => clp.format(valor)
+// Sin precio publicado: se consulta por WhatsApp
+export const precio = (valor) => (valor == null ? 'Precio a consultar' : clp.format(valor))
 
 // "Pachulí" -> "pachuli"
 export const normalizar = (texto) =>

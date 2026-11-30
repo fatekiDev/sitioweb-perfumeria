@@ -1,7 +1,7 @@
 import { useTienda } from '../context/Tienda'
 import { precioDesde } from '../data/productos'
 import { precio } from '../utils/formato'
-import { Estrellas, ImagenProducto } from './ui'
+import { ImagenProducto } from './ui'
 import { IconoCorazon, IconoMas } from './Iconos'
 
 export default function ProductCard({ producto }) {
@@ -19,7 +19,7 @@ export default function ProductCard({ producto }) {
 
   return (
     <article className="group relative flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_40%,#2a1a24,#141012_70%)] ring-1 ring-linea transition-shadow duration-500 group-hover:ring-oro/40">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[radial-gradient(circle_at_50%_40%,#ffffff,#f4ecee_75%)] ring-1 ring-linea transition-shadow duration-500 group-hover:ring-oro/40">
         <button
           type="button"
           onClick={() => setVistaRapida(producto)}
@@ -32,7 +32,7 @@ export default function ProductCard({ producto }) {
         {producto.etiqueta && (
           <span
             className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider ${
-              producto.etiqueta.startsWith('-') ? 'bg-fucsia text-tinta' : 'bg-crema/80 text-tinta backdrop-blur'
+              producto.etiqueta.startsWith('-') ? 'bg-fucsia text-tinta' : 'bg-crema/90 text-oro backdrop-blur'
             }`}
           >
             {producto.etiqueta}
@@ -55,7 +55,7 @@ export default function ProductCard({ producto }) {
         <button
           type="button"
           onClick={agregarRapido}
-          aria-label={`Agregar ${producto.nombre} a la bolsa`}
+          aria-label={`Agregar ${producto.nombre} al pedido`}
           className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-full bg-oro text-crema shadow-lg md:hidden"
         >
           <IconoMas className="h-4 w-4" />
@@ -65,7 +65,7 @@ export default function ProductCard({ producto }) {
           onClick={agregarRapido}
           className="absolute inset-x-3 bottom-3 hidden translate-y-[130%] rounded-full bg-oro py-3 text-xs font-semibold uppercase tracking-widest text-crema transition-all duration-500 ease-out hover:bg-oro-claro group-hover:translate-y-0 md:block"
         >
-          {variasOpciones ? 'Elegir opción' : 'Agregar a la bolsa'}
+          {variasOpciones ? 'Elegir opción' : 'Agregar al pedido'}
         </button>
       </div>
 
@@ -80,10 +80,10 @@ export default function ProductCard({ producto }) {
         >
           {producto.nombre}
         </button>
-        <Estrellas rating={producto.rating} resenas={producto.resenas} className="mt-2" />
+        <p className="mt-1 text-xs text-piedra">{producto.tipo}</p>
         <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sm">
-          {preciosDistintos && <span className="text-piedra">Desde</span>}
-          <span className="font-semibold">{precio(desde)}</span>
+          {preciosDistintos && desde != null && <span className="text-piedra">Desde</span>}
+          <span className={desde == null ? 'text-xs font-medium text-oro' : 'font-semibold'}>{precio(desde)}</span>
           {producto.precioAntes && (
             <span className="text-xs text-piedra line-through">{precio(producto.precioAntes)}</span>
           )}

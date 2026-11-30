@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CATEGORIAS, CATEGORIAS_PERFUME, PRODUCTOS, precioDesde, textoBuscable } from '../data/productos'
+import { CATEGORIAS, CATEGORIAS_PERFUME, PRODUCTOS, textoBuscable } from '../data/productos'
 import { useTienda } from '../context/Tienda'
 import { normalizar } from '../utils/formato'
 import ProductCard from './ProductCard'
@@ -9,9 +9,8 @@ import { IconoBuscar, IconoCerrar } from './Iconos'
 
 const ORDENES = {
   relevancia: { label: 'Destacados', fn: (a, b) => (b.destacado ? 1 : 0) - (a.destacado ? 1 : 0) },
-  menor: { label: 'Precio: menor a mayor', fn: (a, b) => precioDesde(a) - precioDesde(b) },
-  mayor: { label: 'Precio: mayor a menor', fn: (a, b) => precioDesde(b) - precioDesde(a) },
-  rating: { label: 'Mejor evaluados', fn: (a, b) => b.rating - a.rating },
+  nombre: { label: 'Nombre A–Z', fn: (a, b) => a.nombre.localeCompare(b.nombre, 'es') },
+  marca: { label: 'Marca A–Z', fn: (a, b) => a.marca.localeCompare(b.marca, 'es') },
 }
 
 const POR_PAGINA = 8

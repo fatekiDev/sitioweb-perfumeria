@@ -1,40 +1,8 @@
-// Reseñas de ejemplo para la demo. Reemplázalas por reseñas reales de clientes.
-export const RESENAS = [
-  {
-    autor: 'Cliente de ejemplo',
-    ciudad: 'Reseña de muestra',
-    texto:
-      'Me asesoraron súper bien para elegir mi primer perfume árabe. Huele increíble, dura todo el día y el precio fue mejor que en otras tiendas.',
-    producto: 'Liquid Brun',
-  },
-  {
-    autor: 'Cliente de ejemplo',
-    ciudad: 'Reseña de muestra',
-    texto:
-      'Pedí por WhatsApp y el envío llegó rápido y bien embalado. Ya estoy mirando el próximo.',
-    producto: 'Mandarin Sky',
-  },
-  {
-    autor: 'Cliente de ejemplo',
-    ciudad: 'Reseña de muestra',
-    texto:
-      'Fui a la tienda y me dejaron probar varios con calma. Terminé llevándome un perfume y unas argollas para regalo.',
-    producto: 'Set Perfume + Accesorio',
-  },
-  {
-    autor: 'Cliente de ejemplo',
-    ciudad: 'Reseña de muestra',
-    texto:
-      'Gané uno de los sorteos de Instagram y quedé fan. Excelente atención y mucha variedad.',
-    producto: 'Obsidian Elixir',
-  },
-]
-
 export const BENEFICIOS = [
-  { icono: 'camion', titulo: 'Envíos a todo Chile', texto: 'Rápidos y bien embalados' },
-  { icono: 'sello', titulo: '+150 fragancias', texto: 'Árabes, diseñador y nicho' },
-  { icono: 'tarjeta', titulo: 'Los mejores precios', texto: 'Variedad para cada estilo' },
-  { icono: 'regalo', titulo: 'Sorteos mensuales', texto: 'Síguenos en Instagram' },
+  { icono: 'ubicacion', titulo: 'Serrano 456, Castro', texto: 'En el corazón de la ciudad' },
+  { icono: 'reloj', titulo: 'Abiertos todos los días', texto: 'Domingo de 13:00 a 19:00' },
+  { icono: 'regalo', titulo: 'Gift cards y sets', texto: 'El monto lo defines tú' },
+  { icono: 'whatsapp', titulo: 'Asesoría por WhatsApp', texto: 'Te confirmamos precio y stock' },
 ]
 
 // Preguntas del test "Encuentra tu fragancia"
@@ -47,7 +15,7 @@ export const QUIZ = [
   {
     id: 'familia',
     pregunta: '¿Qué tipo de aroma te atrae más?',
-    opciones: ['Dulce y cálido', 'Fresco y limpio', 'Floral y suave', 'Oud e intenso'],
+    opciones: ['Dulce y cálido', 'Fresco y limpio', 'Floral y suave', 'Intenso y especiado'],
   },
   {
     id: 'ocasion',

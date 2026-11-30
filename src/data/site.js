@@ -1,40 +1,35 @@
 /*
   Configuración de la tienda.
-  Demo preparada para Aura Lux (@aura.lux.cl).
-  Los datos marcados con "por confirmar" hay que validarlos con la tienda.
+  Propuesta de sitio para Mair Aromas Castro (@mair_aromas_castro).
+  Dirección, horario y WhatsApp vienen de la biografía de su Instagram.
 */
 export const SITE = {
-  nombre: 'Aura Lux',
-  monograma: 'AL',
-  rubro: 'Perfumes & Accesorios',
-  eslogan: 'Más de 150 fragancias árabes, de diseñador y de nicho. Accesorios con estilo y los mejores precios.',
+  nombre: 'Mair Aromas',
+  rubro: 'Perfumes · Carteras · Relojes',
+  eslogan:
+    'Perfumes, carteras, relojes y maquillaje en el corazón de Castro. Exclusividad, buenos precios y, sobre todo, verte y sentirte bien.',
 
-  // Por confirmar: número en formato internacional, sin "+" ni espacios
-  whatsapp: '56900000000',
-  instagram: 'https://www.instagram.com/aura.lux.cl/',
-  instagramUsuario: '@aura.lux.cl',
-  correo: 'contacto@auralux.cl', // por confirmar
-  telefono: '+56 9 0000 0000', // por confirmar
+  // Número del enlace de WhatsApp de su biografía (wa.link/q6495b)
+  whatsapp: '56937243050',
+  instagram: 'https://www.instagram.com/mair_aromas_castro/',
+  instagramUsuario: '@mair_aromas_castro',
 
   tienda: {
-    direccion: 'Dirección de la tienda', // por confirmar
-    comuna: 'Chile',
+    direccion: 'Serrano 456',
+    referencia: 'A un costado del Centro Médico El Bosque',
+    comuna: 'Castro, Chiloé',
     horario: [
-      ['Lunes a viernes', '10:30 – 19:30'], // por confirmar
-      ['Sábado', '11:00 – 18:00'],
-      ['Domingo', 'Cerrado'],
+      ['Lunes a sábado', '09:45 – 19:30'],
+      ['Domingo', '13:00 – 19:00'],
     ],
-    mapa: 'https://maps.google.com/?q=Aura+Lux+Perfumes',
+    mapa: 'https://www.google.com/maps/search/?api=1&query=Serrano+456+Castro+Chilo%C3%A9',
   },
 
-  envioGratisDesde: 60000, // por confirmar
-  cuotas: 3,
-
   avisos: [
-    '+150 fragancias árabes, diseñador y nicho',
-    'Envíos a todo Chile',
-    'Sorteos todos los meses en Instagram',
-    'Variedad y los mejores precios',
+    'Serrano 456, Castro · a un costado del Centro Médico El Bosque',
+    'Abiertos todos los días · domingo de 13:00 a 19:00',
+    'Gift cards: el monto lo defines tú',
+    'Precios y stock al día por WhatsApp',
   ],
 
   autor: {
@@ -48,10 +43,10 @@ export const whatsappLink = (mensaje = '') =>
 
 // Menú principal: las categorías filtran el catálogo, el resto son anclas
 export const LINKS = [
-  { label: 'Árabes', categoria: 'arabes' },
-  { label: 'Diseñador', categoria: 'disenador' },
+  { label: 'Perfumes', categoria: 'disenador' },
   { label: 'Nicho', categoria: 'nicho' },
-  { label: 'Accesorios', categoria: 'accesorios' },
+  { label: 'Carteras', categoria: 'carteras' },
+  { label: 'Regalos', categoria: 'regalos' },
   { label: 'Tu aroma ideal', href: '#quiz' },
   { label: 'Tienda', href: '#tienda' },
 ]

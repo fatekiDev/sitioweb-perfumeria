@@ -1,5 +1,4 @@
 import { motion } from 'framer-motion'
-import { IconoEstrella } from './Iconos'
 
 // Aparición suave al entrar en pantalla
 export function Reveal({ children, delay = 0, y = 24, className = '', as = 'div' }) {
@@ -33,39 +32,61 @@ export function Titulo({ children, className = '' }) {
   )
 }
 
-// Imagen de producto: los frascos con fondo transparente se muestran
-// completos; las fotos se recortan para llenar el espacio.
-export function ImagenProducto({ producto, className = '', tamano = 'normal' }) {
-  const contener = !producto.recorte
+// Frasco redondo con tapa, como el del logo de Mair Aromas
+export function Frasco({ tono = '#4eb1a6', className = '' }) {
   return (
-    <img
-      src={producto.imagen}
-      alt={producto.nombre}
-      loading="lazy"
-      className={
-        'h-full w-full transition-transform duration-700 ease-out ' +
-        (contener
-          ? `object-contain drop-shadow-[0_18px_25px_rgba(0,0,0,0.55)] ${tamano === 'grande' ? 'p-10' : 'p-6 md:p-8'}`
-          : 'object-cover') +
-        ' ' +
-        className
-      }
-    />
+    <svg viewBox="0 0 100 112" className={className} aria-hidden="true">
+      <rect x="41" y="2" width="18" height="14" rx="2.5" fill={tono} />
+      <rect x="45" y="16" width="10" height="6" fill={tono} opacity="0.55" />
+      <circle cx="50" cy="66" r="42" fill={tono} fillOpacity="0.1" stroke={tono} strokeWidth="3.5" />
+      <circle cx="50" cy="66" r="31" fill="none" stroke={tono} strokeOpacity="0.25" strokeWidth="1.5" />
+      <path d="M30 52 q6 -10 16 -12" fill="none" stroke="#fff" strokeOpacity="0.8" strokeWidth="4" strokeLinecap="round" />
+    </svg>
   )
 }
 
-export function Estrellas({ rating, resenas, className = '' }) {
+/*
+  Imagen de producto. La tienda aún no tiene fotos propias de catálogo, así que
+  cada producto se muestra como una ficha con el frasco del logo en el color
+  del producto. Si un producto trae `imagen`, se usa la foto.
+  `mini` es para miniaturas (bolsa, favoritos, búsqueda): solo el frasco.
+*/
+export function ImagenProducto({ producto, className = '', tamano = 'normal', mini = false }) {
+  if (producto.imagen) {
+    return (
+      <img
+        src={producto.imagen}
+        alt={producto.nombre}
+        loading="lazy"
+        className={`h-full w-full object-cover transition-transform duration-700 ease-out ${className}`}
+      />
+    )
+  }
+
+  const grande = tamano === 'grande'
   return (
-    <div className={`flex items-center gap-1.5 text-xs text-piedra ${className}`}>
-      <span className="flex text-oro" aria-label={`${rating} de 5 estrellas`}>
-        {[1, 2, 3, 4, 5].map((n) => (
-          <IconoEstrella key={n} className={`h-3 w-3 ${n <= Math.round(rating) ? '' : 'opacity-25'}`} />
-        ))}
-      </span>
-      <span>
-        {rating.toFixed(1)}
-        {resenas ? ` (${resenas})` : ''}
-      </span>
+    <div
+      role="img"
+      aria-label={`${producto.marca} ${producto.nombre}`}
+      className={`flex h-full w-full flex-col items-center justify-center text-center transition-transform duration-700 ease-out ${
+        mini ? 'p-2' : grande ? 'gap-6 p-10' : 'gap-4 p-5 md:p-6'
+      } ${className}`}
+    >
+      <Frasco tono={producto.tono} className={mini ? 'h-full w-auto max-w-full' : grande ? 'w-40 md:w-48' : 'w-[50%]'} />
+      {grande && (
+        <div>
+          <p
+            className={`font-semibold uppercase text-piedra ${
+              grande ? 'text-xs tracking-[0.3em]' : 'text-[9px] tracking-[0.24em] md:text-[10px]'
+            }`}
+          >
+            {producto.marca}
+          </p>
+          <p className={`mt-1.5 font-display leading-tight ${grande ? 'text-3xl' : 'text-lg md:text-xl'}`}>
+            {producto.nombre}
+          </p>
+        </div>
+      )}
     </div>
   )
 }
@@ -74,7 +95,7 @@ export function Boton({ children, variante = 'solido', className = '', as = 'but
   const Componente = as
   const estilos = {
     solido: 'bg-oro text-crema hover:bg-oro-claro',
-    contorno: 'border border-tinta/50 text-tinta hover:border-oro hover:text-oro',
+    contorno: 'border border-tinta/40 text-tinta hover:border-oro hover:text-oro',
     claro: 'bg-oro text-crema hover:bg-oro-claro',
     contornoClaro: 'border border-tinta/40 text-tinta hover:border-oro hover:text-oro',
   }
