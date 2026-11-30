@@ -10,7 +10,7 @@ oficial de la tienda (por eso lleva `noindex`).
 - **Tipografías:** Great Vibes para "Mair", Cormorant Garamond para títulos y Manrope para el texto.
 - **Catálogo real:** solo productos que la tienda mostró en su Instagram (Top 7 de perfumes de hombre, Versace Crystal Emerald, Xerjoff Naxos, Victoria's Secret, set Lancôme × Barbara Cox, sets de regalo, gift card y carteras Calvin Klein / Marc Jacobs).
 - **Sin precios inventados:** la tienda no publica precios, así que se muestran como "Precio a consultar" y el pedido se envía a su WhatsApp. Si se agrega `precio` a una variante, el sitio vuelve a mostrar precios y subtotal.
-- **Fotos:** los productos se muestran con una ficha ilustrada (el frasco del logo en el color de cada perfume) hasta tener fotos propias; basta con agregar `imagen` al producto.
+- **Fotos:** fotos reales en `src/assets/productos/` (nombradas con el id del producto): packshots de catálogo de tiendas online y, para la cartera Calvin Klein, la gift card y el set Lancôme, las fotos que publicó la propia tienda. Un producto sin foto se dibuja con el frasco del logo.
 
 Dirección, horario y WhatsApp vienen de la biografía de su Instagram (`src/data/site.js`).
 

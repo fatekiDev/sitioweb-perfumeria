@@ -1,11 +1,21 @@
 import { normalizar } from '../utils/formato'
 
+// Fotos de producto en src/assets/productos, nombradas con el id del producto
+const FOTOS = Object.fromEntries(
+  Object.entries(import.meta.glob('../assets/productos/*.webp', { eager: true, import: 'default' })).map(
+    ([ruta, url]) => [ruta.split('/').pop().replace('.webp', ''), url],
+  ),
+)
+
 /*
   Catálogo de Mair Aromas Castro.
   Solo incluye productos que la tienda mostró en su Instagram
   (@mair_aromas_castro y publicaciones compartidas con @mair_aromas_quellon).
   La tienda no publica precios, así que se muestran como "a consultar"
   (precio: null) y el pedido se confirma por WhatsApp.
+  Fotos: packshots de catálogo de cada producto y, para la cartera Calvin Klein,
+  la gift card y el set Lancôme, las fotos que publicó la propia tienda.
+  `recorte: true` llena la tarjeta con la foto; si no, el frasco se muestra completo.
   Las notas de los perfumes de hombre son las que publicó la tienda en su
   "Top 7 perfumes de hombre".
 */
@@ -54,10 +64,11 @@ export const esPerfume = (p) => CATEGORIAS_PERFUME.includes(p.categoria)
 const CONSULTAR = [{ label: 'Tamaño a consultar', precio: null }]
 const UNICA = [{ label: 'Única', precio: null }]
 
-export const PRODUCTOS = [
+const LISTA = [
   /* ───────────── Perfumes de diseñador (Top 7 de hombre) ───────────── */
   {
     id: 'dior-sauvage',
+    recorte: true,
     categoria: 'disenador',
     nombre: 'Sauvage',
     marca: 'Dior',
@@ -232,6 +243,7 @@ export const PRODUCTOS = [
   /* ───────────── Sets de regalo ───────────── */
   {
     id: 'lancome-barbara-cox',
+    recorte: true,
     categoria: 'regalos',
     nombre: 'Set Lancôme × Barbara Cox',
     marca: 'Lancôme',
@@ -246,6 +258,8 @@ export const PRODUCTOS = [
   },
   {
     id: 'sets-armados',
+    imagen: foto('1674620213535-9b2a2553ef40', 800),
+    recorte: true,
     categoria: 'regalos',
     nombre: 'Sets de Regalo Armados',
     marca: 'Mair Aromas',
@@ -263,6 +277,7 @@ export const PRODUCTOS = [
   },
   {
     id: 'gift-card',
+    recorte: true,
     categoria: 'regalos',
     nombre: 'Gift Card',
     marca: 'Mair Aromas',
@@ -300,6 +315,8 @@ export const PRODUCTOS = [
     detalles: ['Textura teddy', 'Color café', 'Formato tote'],
   },
 ]
+
+export const PRODUCTOS = LISTA.map((p) => ({ ...p, imagen: p.imagen ?? FOTOS[p.id] }))
 
 // Texto en el que se busca: nombre, marca, tipo, categoría y notas
 export const textoBuscable = (p) =>

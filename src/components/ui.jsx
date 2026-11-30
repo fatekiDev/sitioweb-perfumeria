@@ -46,19 +46,23 @@ export function Frasco({ tono = '#4eb1a6', className = '' }) {
 }
 
 /*
-  Imagen de producto. La tienda aún no tiene fotos propias de catálogo, así que
-  cada producto se muestra como una ficha con el frasco del logo en el color
-  del producto. Si un producto trae `imagen`, se usa la foto.
-  `mini` es para miniaturas (bolsa, favoritos, búsqueda): solo el frasco.
+  Imagen de producto. Los packshots (fondo blanco) se muestran completos y se
+  funden con el fondo de la tarjeta; con `recorte: true` la foto llena el espacio.
+  Si un producto no tiene foto, se dibuja el frasco del logo en su color.
+  `mini` es para miniaturas (pedido, favoritos, búsqueda).
 */
 export function ImagenProducto({ producto, className = '', tamano = 'normal', mini = false }) {
   if (producto.imagen) {
+    const llenar = producto.recorte
+    const relleno = mini ? 'p-1' : tamano === 'grande' ? 'p-10' : 'p-5 md:p-6'
     return (
       <img
         src={producto.imagen}
-        alt={producto.nombre}
+        alt={`${producto.marca} ${producto.nombre}`}
         loading="lazy"
-        className={`h-full w-full object-cover transition-transform duration-700 ease-out ${className}`}
+        className={`h-full w-full transition-transform duration-700 ease-out ${
+          llenar ? 'object-cover' : `object-contain mix-blend-multiply ${relleno}`
+        } ${className}`}
       />
     )
   }
